@@ -7,57 +7,8 @@ body{margin:0;padding:16px;font:15px/1.5 system-ui,sans-serif;background:#111;co
 h1{font-size:20px}h2{font-size:18px;margin:32px 0 4px;border-top:1px solid #333;padding-top:16px}h3{font-size:15px;margin:18px 0 4px}
 p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px}
 </style></head><body>
-<h1>T2 skills for review (temporary page, 2026-12-13)</h1>
-<p>Simulation, mocap-version ball observation, 640x360. Numbers are deterministic-policy evaluations.</p>
+<h1>T2 skills for review (temporary page)</h1>
+<p>Simulation, 640x360. The videos of 2026-12-13 were reviewed and removed; new ones are added below as they are rendered.</p>
 
-<h2>Pass (inside of the foot, either foot)</h2>
-<p>Balls: 30 % resting, 30 % drifting 0.1-0.5 m/s, 40 % rolling 0.5-1.5 m/s from any direction. Success (within 15 deg and 0.75 m/s of the command) 0.64.</p>
-<h3>Full chain: walk, receive, dribble, pass, walk</h3><p>Falls 0.03 % in the chain, 0.08 % in the walk after it.</p>
-<video src="pass-chain.mp4" controls preload="metadata"></video>
-<h3>Pass alone on the slow balls</h3>
-<video src="pass-slow-balls.mp4" controls preload="metadata"></video>
-
-<h2>Power shot (inside of the foot, either foot)</h2>
-<p>Same balls. Success 0.51, falls 1.0 %; commands of 4 m/s and more about 0.40.</p>
-<h3>Full chain: walk, receive, dribble, shot, walk</h3><p>Falls 0.17 % in the chain.</p>
-<video src="shot-chain.mp4" controls preload="metadata"></video>
-<h3>Shot alone on the slow balls</h3>
-<video src="shot-slow-balls.mp4" controls preload="metadata"></video>
-
-<h2>Long shot (instep)</h2>
-<p>Same balls. Success 0.82. No full chain exists for it: the kick starts from recorded receive-end / dribble states or from standing, then the walk takes over.</p>
-<h3>From receive-end / dribble states, then walk</h3><p>Falls 0.26 % in the kick, 0.59 % in the walk after it.</p>
-<video src="long-shot-from-bank.mp4" controls preload="metadata"></video>
-<h3>From standing, then walk</h3><p>Falls 0.17 % in the kick, 0.54 % in the walk after it.</p>
-<video src="long-shot-standing.mp4" controls preload="metadata"></video>
-
-
-<h2>Keeper (before tonight's reruns)</h2>
-<p>Models of this morning's runs (soft-landing penalty -30; goal-area reward 4): neither changed the motion. Reruns with larger weights are training.</p>
-<h3>K-block</h3><p>Shots 4-9 m/s from 2.5-7 m, up to 1.2 m to the side. 6 of 6 saved; area 0.59, arms 0.48.</p>
-<video src="keeper-k-block.mp4" controls preload="metadata"></video>
-<h3>Side dive, far corner</h3><p>Shots aimed 1.2-2.2 m to the side, goal 4.6 m wide. Trunk still falls at 2.4-3.2 m/s.</p>
-<video src="keeper-dive-far-corner.mp4" controls preload="metadata"></video>
-<h3>Side dive, near and fast shots</h3>
-<video src="keeper-dive-near-fast.mp4" controls preload="metadata"></video>
-
-<h2>Obstacle dribble, new runs (2026-12-14, early checkpoints)</h2>
-<p>Both continued from the model below, iteration 200 of 1500, "a touched cylinder ends the game". Cylinders never faster than the dribble (0.84 m/s).</p>
-<h3>Reactive roles: one chases the ball, one holds the line ball-goal, one on a pattern</h3>
-<p>Level 9 (0.5 m/s): scored 0.64, touched a cylinder 0.26, out 0.09, 12.1 s per game.</p>
-<video src="obstacle-reactive-roles.mp4" controls preload="metadata"></video>
-<h3>Comparison: three cylinders sweeping across at fixed depths</h3>
-<p>Level 10 (0.55 m/s): scored 0.84, touched a cylinder 0.12, out 0.04, 14.0 s per game.</p>
-<video src="obstacle-three-sweep-lanes.mp4" controls preload="metadata"></video>
-
-<h2>Obstacle dribble, previous model</h2>
-<p>Trained with "a touched cylinder ends the game", three moving cylinders at the top level: scored 0.72, lost to a touched cylinder 0.25 (models trained without the rule: 0.24-0.30 scored).</p>
-<video src="obstacle-dribble.mp4" controls preload="metadata"></video>
-
-<h2>New B-Human-style tree for evaluation (3v3 games, 2026-12-14)</h2>
-<p>Newton, full rules, 4 consecutive games each, 854x480. Top corners: the skill each robot was given (yellow = a kick skill). The tree reads the true state; two robots play the ball, the third keeps goal. 512-game screen: policy against this tree wins 0.45, draws 0.10, loses 0.46.</p>
-<h3>BLUE: MARL policy (main route, onboard perception) against RED: the new tree</h3>
-<video src="tree-policy-against-new-tree.mp4" controls preload="metadata"></video>
-<h3>BLUE: the new tree against RED: kick bot</h3>
-<video src="tree-new-tree-against-kick-bot.mp4" controls preload="metadata"></video>
+<!--NEW-->
 </body></html>
