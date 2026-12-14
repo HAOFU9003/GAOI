@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>T2 skills review (temporary)</title>
+<style>
+body{margin:0;padding:16px;font:15px/1.5 system-ui,sans-serif;background:#111;color:#ddd;max-width:900px;margin:auto}
+h1{font-size:20px}h2{font-size:18px;margin:32px 0 4px;border-top:1px solid #333;padding-top:16px}h3{font-size:15px;margin:18px 0 4px}
+p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px}
+</style></head><body>
+<h1>T2 skills for review (temporary page, 2026-12-13)</h1>
+<p>Simulation, mocap-version ball observation, 640x360. Numbers are deterministic-policy evaluations.</p>
+
+<!--KICKS-->
+
+<h2>Keeper (before tonight's reruns)</h2>
+<p>Models of this morning's runs (soft-landing penalty -30; goal-area reward 4): neither changed the motion. Reruns with larger weights are training.</p>
+<h3>K-block</h3><p>Shots 4-9 m/s from 2.5-7 m, up to 1.2 m to the side. 6 of 6 saved; area 0.59, arms 0.48.</p>
+<video src="keeper-k-block.mp4" controls preload="metadata"></video>
+<h3>Side dive, far corner</h3><p>Shots aimed 1.2-2.2 m to the side, goal 4.6 m wide. Trunk still falls at 2.4-3.2 m/s.</p>
+<video src="keeper-dive-far-corner.mp4" controls preload="metadata"></video>
+<h3>Side dive, near and fast shots</h3>
+<video src="keeper-dive-near-fast.mp4" controls preload="metadata"></video>
+
+<h2>Obstacle dribble</h2>
+<p>Trained with "a touched cylinder ends the game", three moving cylinders at the top level: scored 0.72, lost to a touched cylinder 0.25 (models trained without the rule: 0.24-0.30 scored).</p>
+<video src="obstacle-dribble.mp4" controls preload="metadata"></video>
+</body></html>
