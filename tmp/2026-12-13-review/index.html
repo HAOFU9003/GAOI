@@ -10,8 +10,15 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <h1>T2 skills for review (temporary page)</h1>
 <p>Simulation, 640x360. The videos of 2026-12-13 were reviewed and removed; new ones are added below as they are rendered.</p>
 
+<h2>Human inside-of-foot kicks from Soccer-X, retargeted to the T2 (reference motion, not a policy)</h2>
+<p>The 12 slowest of 31 clips found among the unused "shoot" clips, each played three times. Kinematic replay: no physics, ball path from the data. Ball 3.7 - 5.3 m/s.</p>
+<video src="human-inside-pass-clips-retargeted.mp4" controls preload="metadata"></video>
+
 <h2>Inside pass from scratch, three reward variants (2026-12-14, mid-training)</h2>
 <p>8 slow balls each (0 - 0.7 m/s at the start), same balls for all three. All have the time decay (half-life 1 s). Not final: 400 - 800 of 1500 iterations.</p>
+<h3>Fewer rewards, 18 other balls (iteration 800): both feet</h3>
+<p>Right foot 10, left foot 8; the foot the rule asks for in 16 of 18. The 8 balls of the three videos below all ask for the left foot.</p>
+<video src="pass-fewer-rewards-time-18-balls.mp4" controls preload="metadata"></video>
 <h3>Fewer rewards: time decay, no turnout term, no setup reward (iteration 800)</h3>
 <p>Kick 0.6 - 1.7 s after the start; 2 of 8 balls still rolling when struck.</p>
 <video src="pass-fewer-rewards-time.mp4" controls preload="metadata"></video>
