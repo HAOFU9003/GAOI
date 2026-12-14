@@ -44,4 +44,11 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <h2>Obstacle dribble</h2>
 <p>Trained with "a touched cylinder ends the game", three moving cylinders at the top level: scored 0.72, lost to a touched cylinder 0.25 (models trained without the rule: 0.24-0.30 scored).</p>
 <video src="obstacle-dribble.mp4" controls preload="metadata"></video>
+
+<h2>New B-Human-style tree for evaluation (3v3 games, 2026-12-14)</h2>
+<p>Newton, full rules, 4 consecutive games each, 854x480. Top corners: the skill each robot was given (yellow = a kick skill). The tree reads the true state; two robots play the ball, the third keeps goal. 512-game screen: policy against this tree wins 0.45, draws 0.10, loses 0.46.</p>
+<h3>BLUE: MARL policy (main route, onboard perception) against RED: the new tree</h3>
+<video src="tree-policy-against-new-tree.mp4" controls preload="metadata"></video>
+<h3>BLUE: the new tree against RED: kick bot</h3>
+<video src="tree-new-tree-against-kick-bot.mp4" controls preload="metadata"></video>
 </body></html>
