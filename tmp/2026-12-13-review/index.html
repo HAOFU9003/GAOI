@@ -8,74 +8,16 @@ h1{font-size:20px}h2{font-size:18px;margin:32px 0 4px;border-top:1px solid #333;
 p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px}
 </style></head><body>
 <h1>T2 skills for review (temporary page)</h1>
-<p>Simulation, 640x360. The videos of 2026-12-13 were reviewed and removed; new ones are added below as they are rendered.</p>
+<p>Earlier videos were reviewed and removed on 2026-12-15; new ones are added below as they are rendered.</p>
 
-<h2>Human inside-of-foot kicks from Soccer-X, retargeted to the T2 (reference motion, not a policy)</h2>
-<p>The 12 slowest of 31 clips found among the unused "shoot" clips, each played three times. Kinematic replay: no physics, ball path from the data. Ball 3.7 - 5.3 m/s.</p>
-<video src="human-inside-pass-clips-retargeted.mp4" controls preload="metadata"></video>
-
-<h2>Inside pass from scratch, three reward variants (2026-12-14, mid-training)</h2>
-<p>8 slow balls each (0 - 0.7 m/s at the start), same balls for all three. All have the time decay (half-life 1 s). Not final: 400 - 800 of 1500 iterations.</p>
-<h3>Fewer rewards, 18 other balls (iteration 800): both feet</h3>
-<p>Right foot 10, left foot 8; the foot the rule asks for in 16 of 18. The 8 balls of the three videos below all ask for the left foot.</p>
-<video src="pass-fewer-rewards-time-18-balls.mp4" controls preload="metadata"></video>
-<h3>Fewer rewards: time decay, no turnout term, no setup reward (iteration 800)</h3>
-<p>Kick 0.6 - 1.7 s after the start; 2 of 8 balls still rolling when struck.</p>
-<video src="pass-fewer-rewards-time.mp4" controls preload="metadata"></video>
-<h3>Time decay only (iteration 400)</h3>
-<p>Kick 0.6 - 1.7 s after the start; 2 of 8 balls still rolling when struck.</p>
-<video src="pass-time.mp4" controls preload="metadata"></video>
-<h3>Time decay + swing term (iteration 400)</h3>
-<p>Kick 0.7 - 2.5 s after the start; 2 of 8 balls still rolling when struck.</p>
-<video src="pass-time-swing.mp4" controls preload="metadata"></video>
-
-<h2>3 v 3: Fable 5.2 orders the skills directly, against the full-information MARL policy (2026-12-14)</h2>
-<p>BLUE: MARL policy (true state). RED: the language model, one request per second (true state, no tactics in the prompt). Newton, 854x480, 16 games in four videos: the policy won 13, the model 2, 1 draw.</p>
-<h3>Games of seed 1300</h3>
-<video src="fable-direct-control-seed1300.mp4" controls preload="metadata"></video>
-<h3>Games of seed 1301</h3>
-<video src="fable-direct-control-seed1301.mp4" controls preload="metadata"></video>
-<h3>Games of seed 1302</h3>
-<video src="fable-direct-control-seed1302.mp4" controls preload="metadata"></video>
-<h3>Games of seed 1303</h3>
-<video src="fable-direct-control-seed1303.mp4" controls preload="metadata"></video>
-
-<h2>3 v 3: Fable 5.2 ordering the skills at every decision step (0.32 s), against the full-information MARL policy (2026-12-14)</h2>
-<p>Same as the block above but one request per decision step. 16 games: the policy won 15, the model 1. 146 of 1569 requests failed (usage limit) in the later games of seeds 1300 and 1302; the previous orders stayed in force there.</p>
-<h3>Games of seed 1300</h3>
-<video src="fable-every-step-seed1300.mp4" controls preload="metadata"></video>
-<h3>Games of seed 1301</h3>
-<video src="fable-every-step-seed1301.mp4" controls preload="metadata"></video>
-<h3>Games of seed 1302</h3>
-<video src="fable-every-step-seed1302.mp4" controls preload="metadata"></video>
-<h3>Games of seed 1303</h3>
-<video src="fable-every-step-seed1303.mp4" controls preload="metadata"></video>
-
-<h2>Keeper, 2026-12-14: dive with the impact-force penalty, K-block trained on harder shots</h2>
-<p>Dive (penalty on contact force above 1 kN), far-corner shots, 6 episodes</p>
-<video src="keeper-dive-impact-force-far-corner.mp4" controls preload="metadata"></video>
-<p>Dive, near fast shots, 6 episodes</p>
-<video src="keeper-dive-impact-force-near-fast.mp4" controls preload="metadata"></video>
-<p>K-block (area 12, arms 8, trained on shots to 11 m/s and 1.6 m aside), shown on 4-9 m/s shots to 1.2 m aside, 6 episodes</p>
-<video src="keeper-k-block-harder-shots.mp4" controls preload="metadata"></video>
-
-<h2>Obstacle dribble, final checkpoints (2026-12-15, iteration 2025)</h2>
-<p>Both runs finished; "a touched cylinder ends the game", three cylinders, speeds raised to 1.2 m/s over levels 14-18. Evaluated at each run's top level, 1024 fields.</p>
-<h3>Reactive roles: one chases the ball, one holds the line ball-goal, one on a pattern</h3>
-<p>Level 16 (1.0 m/s): scored 0.80, touched a cylinder 0.11, out 0.09, 9.2 s per scored game.</p>
-<video src="obstacle-reactive-roles-level16-model2025.mp4" controls preload="metadata"></video>
-<h3>Comparison: three cylinders sweeping across at fixed depths</h3>
-<p>Level 18 (1.2 m/s): scored 0.88, touched a cylinder 0.09, out 0.04, 12.3 s per scored game.</p>
-<video src="obstacle-three-sweep-lanes-level18-model2025.mp4" controls preload="metadata"></video>
-
-<h2>Long shot from scratch (2026-12-15)</h2>
-<p>Same 18 balls for both models, deterministic actions, carry commands 6 - 10 m, standing start, severe ball randomization: first 10 balls of a mix (7 resting, 3 rolling), then 8 rolling balls (0.5 - 1.5 m/s at release). In every kick of both videos the ball had stopped (under 0.3 m/s) when it was struck.</p>
-<h3>From scratch, iteration 2999 (Slurm 148821; no left / right foot rule)</h3>
-<p>Kicks with the left foot only. Mix: 10 of 10 struck, carry 2.6 - 10.7 m. Rolling balls: 6 of 8 struck (carry 4.3 - 9.2 m), 2 not kicked within the 6 s.</p>
-<video src="long-shot-from-scratch-model2999-resting+rolling.mp4" controls preload="metadata"></video>
-<h3>Delivered long shot, model_10200 (Slurm 148409, continued from the older delivered model)</h3>
-<p>Mix: 10 of 10 struck, carry 5.5 - 10.6 m. Rolling balls: 8 of 8 struck, carry 5.4 - 9.4 m. Also the left foot in all 18.</p>
-<video src="long-shot-delivered-model10200-resting+rolling.mp4" controls preload="metadata"></video>
+<h2>3 v 3: GPT-6.3-Astra (high) orders the skills directly, against the full-information MARL policy (2026-12-15)</h2>
+<p>BLUE: MARL policy (true state). RED: the language model through codex, one request every 1.6 s plus event-triggered requests (true state, no tactics in the prompt). Newton, one game each.</p>
+<h3>Short prompt (skill description without distance limits): the policy scored at 27.5 s</h3>
+<p>23 requests, none failed, median 8.8 s per request.</p>
+<video src="astra-high-short-prompt-1game.mp4" controls preload="metadata"></video>
+<h3>First prompt (as in the Fable 5.2 runs of 2026-12-14): the policy scored at 80.3 s</h3>
+<p>66 requests, none failed, median 8.0 s per request.</p>
+<video src="astra-high-first-prompt-1game.mp4" controls preload="metadata"></video>
 
 <!--NEW-->
 </body></html>
