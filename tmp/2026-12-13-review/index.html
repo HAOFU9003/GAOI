@@ -74,5 +74,9 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>Question: is the motion after the kick, on the way to the next ball, natural, or does it still twitch?</p>
 <video src="pass-continuous-it400.mp4" controls preload="metadata"></video>
 
+<h2>Keeper K-block that judges the ball itself, from the base model, 1500 iterations (2026-12-16)</h2>
+<p>No cue, side or target in its input: it sees the ball and decides when to step and when to go down. Hardest shots of its training: set to arrive at 7 - 13 m/s, aimed up to 1.0 m to the side (goal 2.4 m wide), 10 episodes; none is a goal. Over 1024 such shots 0.99 are kept out. It is down at the touch in practically all of them (0.60 of the touches were standing in the version above), after a side step of 0.35 m (median; 0.55 m for balls aimed 0.6 - 1.0 m aside). Measured ball speed at the touch 5.3 - 9.4 m/s, 0.7 - 1.2 s after the shot. In the episodes shown it always drops the left knee.</p>
+<video src="keeper-k-block-reads-ball-model1499.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
