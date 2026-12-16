@@ -24,5 +24,17 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>Question: is this stop acceptable (long reach, ball in front on the right), or should the ball stop closer and straight ahead?</p>
 <video src="receive-only-scratch-model549.mp4" controls preload="metadata"></video>
 
+<h2>Inside pass on the new base model, with and without AMP (2026-12-15)</h2>
+<p>Same recipe from scratch, 1500 iterations; 12 episodes each with the same settings: balls at rest, drifting or rolling up to 1.5 m/s, pass at 1-5 m/s in any direction (green arrow). Success = within 15 deg and 0.75 m/s, 2048 episodes on the training mix, deterministic / stochastic. Swing: medians of about 100 kicks; the human pass clips have hip travel 45 deg, knee flexion 82 deg, knee speed 424 deg/s, run-up 0.7 m/s.</p>
+<h3>New base model, no AMP</h3>
+<p>Success 0.63 / 0.63. Hip travel 44 deg, knee flexion 58 deg, knee speed 239 deg/s, run-up 0.5 m/s.</p>
+<video src="pass-new-bfm.mp4" controls preload="metadata"></video>
+<h3>New base model + AMP 5 (pass clips as the style reference)</h3>
+<p>Success 0.67 / 0.67. Hip travel 36 deg, knee flexion 50 deg, knee speed 227 deg/s, run-up 0.6 m/s.</p>
+<video src="pass-new-bfm-amp5.mp4" controls preload="metadata"></video>
+<h3>Old base model (the current pass, 147461)</h3>
+<p>Success 0.62 / 0.67. Hip travel 43 deg, knee flexion 59 deg, knee speed 217 deg/s, run-up 0.6 m/s.</p>
+<video src="pass-old-bfm.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
