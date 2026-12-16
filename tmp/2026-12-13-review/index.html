@@ -91,5 +91,10 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>Question: is the motion after the kick calm enough, and how bad is the twist?</p>
 <video src="pass-smooth-bonus-it549.mp4" controls preload="metadata"></video>
 
+<h2>Inside pass, continuous kicks, trained to the end, 550 iterations (2026-12-16)</h2>
+<p>New base model, from scratch, scored at the release; a new ball and a new command about 0.5 s after each release, without a robot reset. Unlike the iteration-400 video further up, nothing is charged for fast changes after the touch. 8 episodes of 15 s; the ball jumping to a new place is the next ball. Evaluation on single kicks, 2048 each, deterministic / stochastic: success 0.66 / 0.65 (scored at the release only, iteration 600: 0.64 / 0.65), left foot 0.48, the foot that suits the target in 97 % of the clear cases. For targets behind the robot the median path to the ball is 1.8 m against 2.2 m and the kick comes after 1.8 s against 2.1 s. Trunk turn against the swing in the 0.3 s after the strike, forward targets: +25 deg (+31 before, human -9).</p>
+<p>Question: are both feet, the way to the ball and the motion between the kicks good enough now?</p>
+<video src="pass-continuous-it549.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
