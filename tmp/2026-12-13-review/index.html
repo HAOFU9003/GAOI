@@ -36,5 +36,24 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>Success 0.62 / 0.67. Hip travel 43 deg, knee flexion 59 deg, knee speed 217 deg/s, run-up 0.6 m/s.</p>
 <video src="pass-old-bfm.mp4" controls preload="metadata"></video>
 
+<h2>Obstacle dribble, 12 levels to 2.0 m/s, iteration 1000 of 1526, still training (2026-12-15)</h2>
+<p>Started from the delivered dribble <code>model_7475</code>. Three cylinders; a touched cylinder ends the game. Each run is shown at the level it had reached, 48 s of play; numbers from 1024 fields.</p>
+<h3>Roles: one chases the ball, one holds the line ball-goal, one on a pattern. Level 5 (0.8 m/s)</h3>
+<p>Scored 0.71, touched a cylinder 0.18, out 0.11; 11.0 s per scored game. The first three games in the video are scored; the fourth is cut off.</p>
+<video src="obstacle-roles-level5-model1000.mp4" controls preload="metadata"></video>
+<h3>Lanes: three cylinders sweeping across. Level 8 (1.4 m/s)</h3>
+<p>Scored 0.71, touched a cylinder 0.25, out 0.03; 15.6 s per scored game. All three games in the video are scored.</p>
+<video src="obstacle-lanes-level8-model1000.mp4" controls preload="metadata"></video>
+
+<h2>Keeper K-block, trained from the base model, 1500 iterations (2026-12-15)</h2>
+<p>Hardest shots of its training: 7 - 14 m/s from 1.5 - 7 m, aimed up to 1.6 m to the side (goal 2.4 m wide), 10 episodes. Of the 7 shots on target 6 are saved, episode 1 is conceded; the shots of episodes 2, 7 and 10 go wide. The knee goes down on the right side (score 0.50 - 0.83) but not on the left (episodes 1, 2, 6, 7: 0.07 - 0.15).</p>
+<video src="keeper-k-block-scratch-model1499.mp4" controls preload="metadata"></video>
+
+<h2>Keeper dive, latest model (model_6125, 2026-12-14; a continued run)</h2>
+<p>Recorded on 2026-12-14 on the easiest level of its shots. No newer dive has been trained. Far-corner shots, 6 episodes:</p>
+<video src="keeper-dive-model6125-far-corner.mp4" controls preload="metadata"></video>
+<p>Near fast shots, 6 episodes:</p>
+<video src="keeper-dive-model6125-near-fast.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
