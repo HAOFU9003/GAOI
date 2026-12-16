@@ -111,5 +111,18 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>Question: is the way it goes down acceptable as a start, apart from the missing reach?</p>
 <video src="keeper-dive-4th-it800.mp4" controls preload="metadata"></video>
 
+<h2>Inside pass, 8 s after each kick, three reward variants, 1000 iterations (2026-12-16)</h2>
+<p>New base model, from scratch. The next ball comes 8 s after the release, without a robot reset. 3 episodes of 40 s each. Evaluation on single kicks of 5 s, 2048 each, deterministic / stochastic. Reference, next ball after 0.5 s: success 0.66 / 0.65, trunk turn against the swing +25 deg in the 0.3 s after the strike (forward targets; human -9, negative is with the swing).</p>
+<p>Question: with the third variant, is the twist gone and is the robot calm enough after the kick?</p>
+<h3>1. Target point, paid for 8 s</h3>
+<p>Success 0.36 / 0.34. Left foot 93 % of the kicks. Twist +26 deg. From 1.5 to 2.5 s after the strike it still moves at 1.9 m/s.</p>
+<video src="pass-8s-target-point-it999.mp4" controls preload="metadata"></video>
+<h3>2. Target point + facing the ball for 8 s</h3>
+<p>Success 0.26 / 0.25. Left foot 54 %. Twist -12 deg, like the human. Still moves at 0.9 m/s from 1.5 to 2.5 s after the strike.</p>
+<video src="pass-8s-target-point-face-ball-it999.mp4" controls preload="metadata"></video>
+<h3>3. Scored at the release + facing the ball for 8 s</h3>
+<p>Success 0.51 / 0.52. Left foot 50 %. Twist +1 deg. From 1.5 to 2.5 s after the strike it stands nearly still (0.16 m/s); the arm acceleration is 2.3 rad/s2, 7.7 in the reference. The kick comes later than in the reference: 1.6 / 1.8 / 2.3 s for targets ahead / to the side / behind, against 1.2 / 1.6 / 1.8 s.</p>
+<video src="pass-8s-release-score-face-ball-it999.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
