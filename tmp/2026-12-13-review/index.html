@@ -78,5 +78,13 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>No cue, side or target in its input: it sees the ball and decides when to step and when to go down. Hardest shots of its training: set to arrive at 7 - 13 m/s, aimed up to 1.0 m to the side (goal 2.4 m wide), 10 episodes; none is a goal. Over 1024 such shots 0.99 are kept out. It is down at the touch in practically all of them (0.60 of the touches were standing in the version above), after a side step of 0.35 m (median; 0.55 m for balls aimed 0.6 - 1.0 m aside). Measured ball speed at the touch 5.3 - 9.4 m/s, 0.7 - 1.2 s after the shot. In the episodes shown it always drops the left knee.</p>
 <video src="keeper-k-block-reads-ball-model1499.mp4" controls preload="metadata"></video>
 
+<h2>Dribble: delivered model against one trained from scratch on the dribble alone (2026-12-16)</h2>
+<p>Old base model for both. The ball starts at rest, then a random path at 0.3 - 2.0 m/s; the same three paths of 20 s in both videos (blue dots: path, red: where the ball should be now, green arrow: commanded ball velocity; the view jumps when the next path starts). Over 2048 robots and two 20 s episodes each, delivered / from scratch (550 iterations): ball velocity error 0.71 / 0.56 m/s, distance to the red dot 0.62 / 0.48 m, falls 0.07 % / 0.32 % of the episodes, touches per second with the left foot 1.05 / 0.68, with the right 0.04 / 0.71. The delivered model also receives the ball; the other one only dribbles.</p>
+<p>Question: is the from-scratch dribble natural enough to replace the delivered one?</p>
+<h3>Delivered (model 7475)</h3>
+<video src="dribble-delivered-model7475.mp4" controls preload="metadata"></video>
+<h3>Dribble only, from scratch, 550 iterations</h3>
+<video src="dribble-from-scratch-it549.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
