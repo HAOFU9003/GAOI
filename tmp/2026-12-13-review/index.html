@@ -55,5 +55,18 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>Near fast shots, 6 episodes:</p>
 <video src="keeper-dive-model6125-near-fast.mp4" controls preload="metadata"></video>
 
+<h2>Inside pass paid after the release by a moving target point (2026-12-16)</h2>
+<p>New base model, from scratch, no AMP, about 550 iterations; 12 episodes each on the same settings: balls at rest, drifting or rolling up to 1.5 m/s, pass at 1-5 m/s in any direction (green arrow). Before, the accuracy was scored once, at the release. Now it is paid each step for 2 s after the release, by the ball's distance from a point that moves as a ball passed at the commanded velocity would. Success below is the training metric at iteration 549 (15 deg, 0.75 m/s), one run each; the full evaluation and the measured trunk twist are still running.</p>
+<p>Question: does the body still twist against the swing, and is the follow-through more natural?</p>
+<h3>Reference: scored at the release (iteration 600)</h3>
+<p>Training success 0.75.</p>
+<video src="pass-release-score-it600.mp4" controls preload="metadata"></video>
+<h3>Target point only</h3>
+<p>Training success 0.70.</p>
+<video src="pass-target-point-it549.mp4" controls preload="metadata"></video>
+<h3>Target point + the trunk faces the ball for 2 s from the strike</h3>
+<p>Training success 0.66.</p>
+<video src="pass-target-point-face-ball-it549.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
