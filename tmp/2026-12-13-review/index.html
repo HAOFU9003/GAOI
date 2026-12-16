@@ -101,5 +101,15 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>Question: is the kick visibly more direct, and is that worth the lower success?</p>
 <video src="pass-continuous-early-it549.mp4" controls preload="metadata"></video>
 
+<h2>Long shot, continuous kicks, from scratch, 1500 iterations (2026-12-16)</h2>
+<p>Old base model. A new resting ball and a new command come 1 s after each launch, without resetting the robot; commanded carry 6 - 10 m. 8 episodes of 15 s; the ball jumping to a new place is the next ball. Evaluation on single resting balls, 2048 each, deterministic / stochastic: success 0.73 / 0.61 (same training without continuous kicks 0.53 / 0.42, delivered 0.82 / 0.73). It drifts to the left foot: 85 % of the kicks, success 0.80 with the left and 0.33 with the right; the delivered model uses the left only.</p>
+<p>Question: is the kick and the motion between the kicks natural enough to go on from here?</p>
+<video src="long-shot-continuous-it1499.mp4" controls preload="metadata"></video>
+
+<h2>Keeper side dive, fourth version, iteration 800 of 3000, still training (2026-12-16)</h2>
+<p>Old base model, from scratch. First version that goes down from standing: 24 of 24 recorded episodes, about 0.57 s after the shot, when the ball arrives. It falls nearly on the spot: about 0.25 m sideways for balls aimed 1.2 m aside (medians). It rarely saves (training metric 0.06). The first 8 episodes of 12 s, each starting from standing.</p>
+<p>Question: is the way it goes down acceptable as a start, apart from the missing reach?</p>
+<video src="keeper-dive-4th-it800.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
