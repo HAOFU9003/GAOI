@@ -86,5 +86,10 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <h3>Dribble only, from scratch, 550 iterations</h3>
 <video src="dribble-from-scratch-it549.mp4" controls preload="metadata"></video>
 
+<h2>Inside pass, rewarded for calm motion after the release, 550 iterations (2026-12-16)</h2>
+<p>New base model, from scratch, scored at the release, single kicks of 5 s, 12 episodes. After the release the robot is also paid for changing its latent action slowly. Evaluation over 2048 kicks, deterministic / stochastic: success 0.65 / 0.67 (scored at the release only, iteration 600: 0.64 / 0.65), left foot 0.50. From 1.5 to 2.5 s after the strike the arm acceleration is half (3.0 against 5.9) and the robot slows to 0.34 m/s (0.58). The trunk turns more against the swing: forward targets, +49 deg in the 0.3 s after the strike (+31 without this reward, human -9).</p>
+<p>Question: is the motion after the kick calm enough, and how bad is the twist?</p>
+<video src="pass-smooth-bonus-it549.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
