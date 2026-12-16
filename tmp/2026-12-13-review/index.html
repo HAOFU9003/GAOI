@@ -19,5 +19,10 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>66 requests, none failed, median 8.0 s per request.</p>
 <video src="astra-high-first-prompt-1game.mp4" controls preload="metadata"></video>
 
+<h2>Receive only, trained from scratch, 550 iterations (2026-12-15)</h2>
+<p>Receive rewards only (no dribble terms), old base model, <code>model_549</code>. 12 episodes in a row, the first 5 s of each: standing start, hardest ball levels; episodes 1 and 3 have a resting ball. The left leg reaches far forward, the sole meets the ball about 0.7 m ahead, and the ball usually comes to rest in front and to the right. Episodes 5 and 9 are missed. Over the full evaluation 0.44 of the balls are trapped (the delivered model 0.57).</p>
+<p>Question: is this stop acceptable (long reach, ball in front on the right), or should the ball stop closer and straight ahead?</p>
+<video src="receive-only-scratch-model549.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
