@@ -8,121 +8,27 @@ h1{font-size:20px}h2{font-size:18px;margin:32px 0 4px;border-top:1px solid #333;
 p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px}
 </style></head><body>
 <h1>T2 skills for review (temporary page)</h1>
-<p>Earlier videos were reviewed and removed on 2026-12-15; new ones are added below as they are rendered.</p>
+<p>Earlier videos were reviewed and removed on 2026-12-16; new ones are added below as they are rendered.</p>
 
-<h2>3 v 3: GPT-6.3-Astra (high) orders the skills directly, against the full-information MARL policy (2026-12-15)</h2>
-<p>BLUE: MARL policy (true state). RED: the language model through codex, one request every 1.6 s plus event-triggered requests (true state, no tactics in the prompt). Newton, one game each.</p>
-<h3>Short prompt (skill description without distance limits): the policy scored at 27.5 s</h3>
-<p>23 requests, none failed, median 8.8 s per request.</p>
-<video src="astra-high-short-prompt-1game.mp4" controls preload="metadata"></video>
-<h3>First prompt (as in the Fable 5.2 runs of 2026-12-14): the policy scored at 80.3 s</h3>
-<p>66 requests, none failed, median 8.0 s per request.</p>
-<video src="astra-high-first-prompt-1game.mp4" controls preload="metadata"></video>
+<h2>Obstacle dribble with a large fixed cylinder, iteration 1200 of 1526 (2026-12-16)</h2>
+<p>Every game one cylinder of 1 m radius stands at a random spot. Old base model, trained on from the dribble. One world, 48 s each, games back to back. Over many games it goes round whichever side is open, left and right about equally often.</p>
+<p>Question: is the choice of the way round good enough?</p>
+<h3>1. The fixed cylinder alone</h3>
+<p>Scores 0.96 of the games. The small cylinders outside the field are parked.</p>
+<video src="obstacle-fixed-block-it1200.mp4" controls preload="metadata"></video>
+<h3>2. The fixed cylinder and two moving ones, 0.7 m/s</h3>
+<p>Scores 0.69; nearly all the losses are a touched cylinder. Training is stuck at this level.</p>
+<video src="obstacle-fixed-block+2-movers-it1200.mp4" controls preload="metadata"></video>
 
-<h2>Receive only, trained from scratch, 550 iterations (2026-12-15)</h2>
-<p>Receive rewards only (no dribble terms), old base model, <code>model_549</code>. 12 episodes in a row, the first 5 s of each: standing start, hardest ball levels; episodes 1 and 3 have a resting ball. The left leg reaches far forward, the sole meets the ball about 0.7 m ahead, and the ball usually comes to rest in front and to the right. Episodes 5 and 9 are missed. Over the full evaluation 0.44 of the balls are trapped (the delivered model 0.57).</p>
-<p>Question: is this stop acceptable (long reach, ball in front on the right), or should the ball stop closer and straight ahead?</p>
-<video src="receive-only-scratch-model549.mp4" controls preload="metadata"></video>
+<h2>Keeper K-block, full 7.32 m goal, from scratch, 1500 iterations (2026-12-16)</h2>
+<p>Old base model; it judges the ball itself. Shots 7 - 13 m/s (nominal), aimed evenly up to 3.4 m to either side. 14 shots, the first 6 s of each: 8 saved, 6 goals. Over 1024 shots it keeps out at least 0.93 up to 1.5 m aside, about 0.83 from 1.5 to 2 m, and 0.1 - 0.7 beyond.</p>
+<p>Question: it nearly always drops the right knee, whichever side the ball comes from. Does that have to change?</p>
+<video src="keeper-k-block-goal-7.32m-it1499.mp4" controls preload="metadata"></video>
 
-<h2>Inside pass on the new base model, with and without AMP (2026-12-15)</h2>
-<p>Same recipe from scratch, 1500 iterations; 12 episodes each with the same settings: balls at rest, drifting or rolling up to 1.5 m/s, pass at 1-5 m/s in any direction (green arrow). Success = within 15 deg and 0.75 m/s, 2048 episodes on the training mix, deterministic / stochastic. Swing: medians of about 100 kicks; the human pass clips have hip travel 45 deg, knee flexion 82 deg, knee speed 424 deg/s, run-up 0.7 m/s.</p>
-<h3>New base model, no AMP</h3>
-<p>Success 0.63 / 0.63. Hip travel 44 deg, knee flexion 58 deg, knee speed 239 deg/s, run-up 0.5 m/s.</p>
-<video src="pass-new-bfm.mp4" controls preload="metadata"></video>
-<h3>New base model + AMP 5 (pass clips as the style reference)</h3>
-<p>Success 0.67 / 0.67. Hip travel 36 deg, knee flexion 50 deg, knee speed 227 deg/s, run-up 0.6 m/s.</p>
-<video src="pass-new-bfm-amp5.mp4" controls preload="metadata"></video>
-<h3>Old base model (the current pass, 147461)</h3>
-<p>Success 0.62 / 0.67. Hip travel 43 deg, knee flexion 59 deg, knee speed 217 deg/s, run-up 0.6 m/s.</p>
-<video src="pass-old-bfm.mp4" controls preload="metadata"></video>
-
-<h2>Obstacle dribble, 12 levels to 2.0 m/s, iteration 1000 of 1526, still training (2026-12-15)</h2>
-<p>Started from the delivered dribble <code>model_7475</code>. Three cylinders; a touched cylinder ends the game. Each run is shown at the level it had reached, 48 s of play; numbers from 1024 fields.</p>
-<h3>Roles: one chases the ball, one holds the line ball-goal, one on a pattern. Level 5 (0.8 m/s)</h3>
-<p>Scored 0.71, touched a cylinder 0.18, out 0.11; 11.0 s per scored game. The first three games in the video are scored; the fourth is cut off.</p>
-<video src="obstacle-roles-level5-model1000.mp4" controls preload="metadata"></video>
-<h3>Lanes: three cylinders sweeping across. Level 8 (1.4 m/s)</h3>
-<p>Scored 0.71, touched a cylinder 0.25, out 0.03; 15.6 s per scored game. All three games in the video are scored. In both runs it passes on the right side in practically every scored game (over 2000 each), so it varies its speed and not its route.</p>
-<video src="obstacle-lanes-level8-model1000.mp4" controls preload="metadata"></video>
-
-<h2>Keeper K-block, trained from the base model, 1500 iterations (2026-12-15)</h2>
-<p>Hardest shots of its training: 7 - 14 m/s from 1.5 - 7 m, aimed up to 1.6 m to the side (goal 2.4 m wide), 10 episodes. <b>Corrected:</b> of the 8 shots on target 6 are stopped or deflected wide, episodes 1 and 2 are goals; episodes 7 and 10 are aimed wide. Over 1542 shots on target 0.76 are kept out (goal line as drawn, 0.3 m behind the start); in 0.60 of the touches the keeper is still standing; the 0.87 "saved" of the training also counted shots aimed wide and some goals near the post. The knee goes down on the right side (score 0.50 - 0.83) but not on the left (episodes 1, 2, 6, 7: 0.07 - 0.15).</p>
-<video src="keeper-k-block-scratch-model1499.mp4" controls preload="metadata"></video>
-
-<h2>Keeper dive, latest model (model_6125, 2026-12-14; a continued run)</h2>
-<p>Recorded on 2026-12-14 on the easiest level of its shots (goal 4.6 m wide, drawn since 2026-12-15). No newer dive has been trained. Far-corner shots, 6 episodes:</p>
-<video src="keeper-dive-model6125-far-corner.mp4" controls preload="metadata"></video>
-<p>Near fast shots, 6 episodes:</p>
-<video src="keeper-dive-model6125-near-fast.mp4" controls preload="metadata"></video>
-
-<h2>Inside pass paid after the release by a moving target point (2026-12-16)</h2>
-<p>New base model, from scratch, no AMP, about 550 iterations; 12 episodes each on the same settings: balls at rest, drifting or rolling up to 1.5 m/s, pass at 1-5 m/s in any direction (green arrow). Before, the accuracy was scored once, at the release. Now it is paid each step for 2 s after the release, by the ball's distance from a point that moves as a ball passed at the commanded velocity would. Success under each video is the training metric (15 deg, 0.75 m/s), one run each.</p>
-<p><b>Evaluation</b> (2048 episodes per case, training mix of balls, deterministic / stochastic): reference 0.64 / 0.65, target point 0.58 / 0.57, with the trunk facing the ball 0.58 / 0.54; the delivered pass on the old base model 0.66 / 0.67. <b>Trunk twist</b>, forward targets, median yaw change in the 0.3 s before / after the strike, + is against the swing: human +10 / -9 deg, release score (iteration 1499) +16 / +31, target point +30 / +7, with the trunk facing the ball +27 / +5.</p>
-<p>Question: does the body still twist against the swing, and is the follow-through more natural?</p>
-<h3>Reference: scored at the release (iteration 600)</h3>
-<p>Training success 0.75.</p>
-<video src="pass-release-score-it600.mp4" controls preload="metadata"></video>
-<h3>Target point only</h3>
-<p>Training success 0.70.</p>
-<video src="pass-target-point-it549.mp4" controls preload="metadata"></video>
-<h3>Target point + the trunk faces the ball for 2 s from the strike</h3>
-<p>Training success 0.66.</p>
-<video src="pass-target-point-face-ball-it549.mp4" controls preload="metadata"></video>
-
-<h2>Inside pass, continuous kicks, iteration 400 of 550, still training (2026-12-16)</h2>
-<p>New base model, from scratch, scored at the release. About 0.5 s after each release a new ball and a new command come without resetting the robot, and fast changes of the latent action cost reward from the first touch on. 8 episodes of 15 s; green arrow: commanded pass. The ball jumping to a new place is the next ball arriving. Training metric at about iteration 400: success 0.58, released 0.96, about 4 kicks per episode. Intermediate model, no evaluation yet.</p>
-<p>Question: is the motion after the kick, on the way to the next ball, natural, or does it still twitch?</p>
-<video src="pass-continuous-it400.mp4" controls preload="metadata"></video>
-
-<h2>Keeper K-block that judges the ball itself, from the base model, 1500 iterations (2026-12-16)</h2>
-<p>No cue, side or target in its input: it sees the ball and decides when to step and when to go down. Hardest shots of its training: set to arrive at 7 - 13 m/s, aimed up to 1.0 m to the side (goal 2.4 m wide), 10 episodes; none is a goal. Over 1024 such shots 0.99 are kept out. It is down at the touch in practically all of them (0.60 of the touches were standing in the version above), after a side step of 0.35 m (median; 0.55 m for balls aimed 0.6 - 1.0 m aside). Measured ball speed at the touch 5.3 - 9.4 m/s, 0.7 - 1.2 s after the shot. In the episodes shown it always drops the left knee.</p>
-<video src="keeper-k-block-reads-ball-model1499.mp4" controls preload="metadata"></video>
-
-<h2>Dribble: delivered model against one trained from scratch on the dribble alone (2026-12-16)</h2>
-<p>Old base model for both. The ball starts at rest, then a random path at 0.3 - 2.0 m/s; the same three paths of 20 s in both videos (blue dots: path, red: where the ball should be now, green arrow: commanded ball velocity; the view jumps when the next path starts). Over 2048 robots and two 20 s episodes each, delivered / from scratch (550 iterations): ball velocity error 0.71 / 0.56 m/s, distance to the red dot 0.62 / 0.48 m, falls 0.07 % / 0.32 % of the episodes, touches per second with the left foot 1.05 / 0.68, with the right 0.04 / 0.71. The delivered model also receives the ball; the other one only dribbles.</p>
-<p>Question: is the from-scratch dribble natural enough to replace the delivered one?</p>
-<h3>Delivered (model 7475)</h3>
-<video src="dribble-delivered-model7475.mp4" controls preload="metadata"></video>
-<h3>Dribble only, from scratch, 550 iterations</h3>
-<video src="dribble-from-scratch-it549.mp4" controls preload="metadata"></video>
-
-<h2>Inside pass, rewarded for calm motion after the release, 550 iterations (2026-12-16)</h2>
-<p>New base model, from scratch, scored at the release, single kicks of 5 s, 12 episodes. After the release the robot is also paid for changing its latent action slowly. Evaluation over 2048 kicks, deterministic / stochastic: success 0.65 / 0.67 (scored at the release only, iteration 600: 0.64 / 0.65), left foot 0.50. From 1.5 to 2.5 s after the strike the arm acceleration is half (3.0 against 5.9) and the robot slows to 0.34 m/s (0.58). The trunk turns more against the swing: forward targets, +49 deg in the 0.3 s after the strike (+31 without this reward, human -9).</p>
-<p>Question: is the motion after the kick calm enough, and how bad is the twist?</p>
-<video src="pass-smooth-bonus-it549.mp4" controls preload="metadata"></video>
-
-<h2>Inside pass, continuous kicks, trained to the end, 550 iterations (2026-12-16)</h2>
-<p>New base model, from scratch, scored at the release; a new ball and a new command about 0.5 s after each release, without a robot reset. Unlike the iteration-400 video further up, nothing is charged for fast changes after the touch. 8 episodes of 15 s; the ball jumping to a new place is the next ball. Evaluation on single kicks, 2048 each, deterministic / stochastic: success 0.66 / 0.65 (scored at the release only, iteration 600: 0.64 / 0.65), left foot 0.48, the foot that suits the target in 97 % of the clear cases. For targets behind the robot the median path to the ball is 1.8 m against 2.2 m and the kick comes after 1.8 s against 2.1 s. Trunk turn against the swing in the 0.3 s after the strike, forward targets: +25 deg (+31 before, human -9).</p>
-<p>Question: are both feet, the way to the ball and the motion between the kicks good enough now?</p>
-<video src="pass-continuous-it549.mp4" controls preload="metadata"></video>
-
-<h2>Inside pass, continuous kicks, an earlier kick pays more, 550 iterations (2026-12-16)</h2>
-<p>As the video above, and the release score halves for every 2 s since the command. 8 episodes of 15 s; the ball jumping to a new place is the next ball. Evaluation on single kicks, 2048 each, deterministic / stochastic: success 0.56 / 0.57 (without it 0.66 / 0.65), left foot 0.51, the foot that suits the target in 96 % of the clear cases. For targets behind the robot the kick comes after 1.6 s (median) against 1.8 s, with the same detour. Forward targets: the trunk turns +42 deg against the swing in the 0.3 s after the strike, against +25 deg without it.</p>
-<p>Question: is the kick visibly more direct, and is that worth the lower success?</p>
-<video src="pass-continuous-early-it549.mp4" controls preload="metadata"></video>
-
-<h2>Long shot, continuous kicks, from scratch, 1500 iterations (2026-12-16)</h2>
-<p>Old base model. A new resting ball and a new command come 1 s after each launch, without resetting the robot; commanded carry 6 - 10 m. 8 episodes of 15 s; the ball jumping to a new place is the next ball. Evaluation on single resting balls, 2048 each, deterministic / stochastic: success 0.73 / 0.61 (same training without continuous kicks 0.53 / 0.42, delivered 0.82 / 0.73). It drifts to the left foot: 85 % of the kicks, success 0.80 with the left and 0.33 with the right; the delivered model uses the left only.</p>
-<p>Question: is the kick and the motion between the kicks natural enough to go on from here?</p>
-<video src="long-shot-continuous-it1499.mp4" controls preload="metadata"></video>
-
-<h2>Keeper side dive, fourth version, iteration 800 of 3000, still training (2026-12-16)</h2>
-<p>Old base model, from scratch. First version that goes down from standing: 24 of 24 recorded episodes, about 0.57 s after the shot, when the ball arrives. It falls nearly on the spot: about 0.25 m sideways for balls aimed 1.2 m aside (medians). It rarely saves (training metric 0.06). The first 8 episodes of 12 s, each starting from standing.</p>
-<p>Question: is the way it goes down acceptable as a start, apart from the missing reach?</p>
-<video src="keeper-dive-4th-it800.mp4" controls preload="metadata"></video>
-
-<h2>Inside pass, 8 s after each kick, three reward variants, 1000 iterations (2026-12-16)</h2>
-<p>New base model, from scratch. The next ball comes 8 s after the release, without a robot reset. 3 episodes of 40 s each. Evaluation on single kicks of 5 s, 2048 each, deterministic / stochastic. Reference, next ball after 0.5 s: success 0.66 / 0.65, trunk turn against the swing +25 deg in the 0.3 s after the strike (forward targets; human -9, negative is with the swing).</p>
-<p>Question: with the third variant, is the twist gone and is the robot calm enough after the kick?</p>
-<h3>1. Target point, paid for 8 s</h3>
-<p>Success 0.36 / 0.34. Left foot 93 % of the kicks. Twist +26 deg. From 1.5 to 2.5 s after the strike it still moves at 1.9 m/s.</p>
-<video src="pass-8s-target-point-it999.mp4" controls preload="metadata"></video>
-<h3>2. Target point + facing the ball for 8 s</h3>
-<p>Success 0.26 / 0.25. Left foot 54 %. Twist -12 deg, like the human. Still moves at 0.9 m/s from 1.5 to 2.5 s after the strike.</p>
-<video src="pass-8s-target-point-face-ball-it999.mp4" controls preload="metadata"></video>
-<h3>3. Scored at the release + facing the ball for 8 s</h3>
-<p>Success 0.51 / 0.52. Left foot 50 %. Twist +1 deg. From 1.5 to 2.5 s after the strike it stands nearly still (0.16 m/s); the arm acceleration is 2.3 rad/s2, 7.7 in the reference. The kick comes later than in the reference: 1.6 / 1.8 / 2.3 s for targets ahead / to the side / behind, against 1.2 / 1.6 / 1.8 s.</p>
-<video src="pass-8s-release-score-face-ball-it999.mp4" controls preload="metadata"></video>
+<h2>Long shot, continuous kicks, from scratch, 1500 iterations, with the kicking foot in the caption (2026-12-16)</h2>
+<p>Old base model. Resting balls, commanded carry 6 - 10 m, the next ball 1 s after each launch. 10 episodes of 15 s, 70 kicks: 57 with the left foot, 13 with the right. "near" in the caption is the foot the direction of the target asks for, "far" the other one.</p>
+<p>Question: is a left-footed long shot acceptable, or must it use both feet?</p>
+<video src="long-shot-feet-it1499.mp4" controls preload="metadata"></video>
 
 <!--NEW-->
 </body></html>
