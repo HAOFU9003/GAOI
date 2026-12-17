@@ -45,5 +45,18 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>Question: is this turn of the body acceptable? If so, the next training keeps these rewards and works on the ball speed.</p>
 <video src="pass-4s-it400.mp4" controls preload="metadata"></video>
 
+<h2>Long shots, a new ball every 4 s, from scratch, 1500 iterations (2026-12-17)</h2>
+<p>Old base model. Resting balls, commanded carry 6 - 10 m, about 320 s each. All three are recorded with the ball randomization and tracking noise that videos 1 and 2 were trained with; run 3 was trained without them. Numbers: medians over 2048 kicks under the same conditions.</p>
+<p>Question: how do the run-up and the swing of 1 and 2 look next to 3? In 1 and 2 the standing foot is about 0.9 m from the ball at the strike, in 3 about 0.4 m.</p>
+<h3>1. Simplified reward, instep preferred</h3>
+<p>Carry 6.8 m, height 0.95 m, launch 25 degrees (32 wanted).</p>
+<video src="long-shot-4s-instep-it1499.mp4" controls preload="metadata"></video>
+<h3>2. Simplified reward, any part of the foot</h3>
+<p>Carry 6.3 m, height 0.85 m, launch 23 degrees.</p>
+<video src="long-shot-4s-any-face-it1499.mp4" controls preload="metadata"></video>
+<h3>3. Earlier reward with the foot choice</h3>
+<p>Carry 4.7 m, height 0.59 m, launch 21 degrees. Without the randomization: 7.2 m, 1.08 m, 27 degrees.</p>
+<video src="long-shot-4s-either-foot-it1499.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
