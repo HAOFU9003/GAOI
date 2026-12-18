@@ -40,5 +40,9 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>Standard eval, deterministic / stochastic: with the training noise carry 6.5 / 5.2 m (asked 8.0), carry pass 0.71 / 0.48, direction pass 0.80 / 0.73; clean carry 7.8 / 7.0 m, carry pass 0.80 / 0.74. Launch 26 degrees (32 asked; 23 without the under-touch term), apex 0.9 - 1.1 m. Both feet (left 0.53), the asked foot 0.94; the standing foot stays about 0.85 m from the ball.</p>
 <video src="long-shot-lean-any-face+under-touch-it1499-training-dr.mp4" controls preload="metadata"></video>
 
+<h2>Dribble along a path, NEW base model, from scratch, 550 iterations (2026-12-18)</h2>
+<p>The accepted dribble recipe (dribble alone, task dribble_path), trained from scratch on the new base model (with the pass motions). Same eval as the old-base run, 2048 envs x 2 paths of 20 s, speed 1.1 +- 0.35 m/s: ball velocity error 0.60 m/s (old base 0.56, delivered 0.71), path error 0.45 m (0.48 / 0.62), falls 0.63 % of episodes (0.32 %), touches per second left 0.64 / right 0.81.</p>
+<video src="dribble-new-base-it549.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
