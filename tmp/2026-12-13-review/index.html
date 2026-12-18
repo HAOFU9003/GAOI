@@ -26,5 +26,11 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>Old base model. The dive cue was faded out per side during training; this recording has no cue at all. Final shots: 1.0 - 1.8 m to either side, 0.6 - 1.0 s of flight; only saves while lying count. Training at the end: saves 0.82 left / 0.78 right of the final shots. 10 episodes of 4 keepers.</p>
 <video src="side-dive-it2999.mp4" controls preload="metadata"></video>
 
+<h2>Long shot, simplified ("lean") reward, instep, from scratch (2026-12-18)</h2>
+<p>Old base model. Reward: one launch score (direction, carry, a 32 degree launch, instep, the foot asked for by the target's side), the first touch, facing the ball 4 s after the kick, smoothness; no motion prior, no AMP, no plant-foot term. Trained with the ball randomization and tracking noise. Resting balls, target 6 - 10 m, a new ball 4 s after each kick; 8 episodes of 40 s.</p>
+<p>Standard eval, left / right foot: iteration 600 (clean) carry pass 0.78 / 0.80, direction pass 0.94 / 0.92, carry 7.3 / 7.4 m; iteration 1200 (with the training noise) carry pass 0.75 / 0.75. Launch 22 - 25 degrees (32 asked); the standing foot stays about 0.9 m from the ball.</p>
+<h3>Iteration 600, without randomization or noise</h3>
+<video src="long-shot-lean-instep-it600-clean.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
