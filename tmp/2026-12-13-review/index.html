@@ -8,62 +8,12 @@ h1{font-size:20px}h2{font-size:18px;margin:32px 0 4px;border-top:1px solid #333;
 p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px}
 </style></head><body>
 <h1>T2 skills for review (temporary page)</h1>
-<p>Earlier videos were reviewed and removed on 2026-12-16; new ones are added below as they are rendered.</p>
+<p>Earlier videos were reviewed and removed on 2026-12-18; new ones are added below as they are rendered.</p>
 
-<h2>Obstacle dribble with a large fixed cylinder, iteration 1200 of 1526 (2026-12-16)</h2>
-<p>Every game one cylinder of 1 m radius stands at a random spot. Old base model, trained on from the dribble. One world, 48 s each, games back to back. Over many games it goes round whichever side is open, left and right about equally often.</p>
-<p>Question: is the choice of the way round good enough?</p>
-<h3>1. The fixed cylinder alone</h3>
-<p>Scores 0.96 of the games. The small cylinders outside the field are parked.</p>
-<video src="obstacle-fixed-block-it1200.mp4" controls preload="metadata"></video>
-<h3>2. The fixed cylinder and two moving ones, 0.7 m/s</h3>
-<p>Scores 0.69; nearly all the losses are a touched cylinder. Training is stuck at this level.</p>
-<video src="obstacle-fixed-block+2-movers-it1200.mp4" controls preload="metadata"></video>
-
-<h2>Keeper K-block, full 7.32 m goal, from scratch, 1500 iterations (2026-12-16)</h2>
-<p>Old base model; it judges the ball itself. Shots 7 - 13 m/s (nominal), aimed evenly up to 3.4 m to either side. 14 shots, the first 6 s of each: 8 saved, 6 goals. Over 1024 shots it keeps out at least 0.93 up to 1.5 m aside, about 0.83 from 1.5 to 2 m, and 0.1 - 0.7 beyond.</p>
-<p>Question: it nearly always drops the right knee, whichever side the ball comes from. Does that have to change?</p>
-<video src="keeper-k-block-goal-7.32m-it1499.mp4" controls preload="metadata"></video>
-
-<h2>Long shot, continuous kicks, from scratch, 1500 iterations, with the kicking foot in the caption (2026-12-16)</h2>
-<p>Old base model. Resting balls, commanded carry 6 - 10 m, the next ball 1 s after each launch. 10 episodes of 15 s, 70 kicks: 57 with the left foot, 13 with the right. "near" in the caption is the foot the direction of the target asks for, "far" the other one.</p>
-<p>Question: is a left-footed long shot acceptable, or must it use both feet?</p>
-<video src="long-shot-feet-it1499.mp4" controls preload="metadata"></video>
-
-<h2>Passes, a new ball every 4 s, from scratch, 1000 iterations (2026-12-17)</h2>
-<p>New base model with the pass motions. 8 episodes of 40 s each, commanded ball speed 1 - 5 m/s; the green arrow is the commanded direction and speed. Recorded without the ball randomization and tracking noise used in training.</p>
-<p>Question: which of the two swings looks more natural?</p>
-<h3>1. With the rewards for where the foot meets the ball</h3>
-<p>Success 0.53, 95 % with the inside of the foot.</p>
-<video src="pass-4s-it999.mp4" controls preload="metadata"></video>
-<h3>2. Without them, left / right foot choice kept</h3>
-<p>Success 0.41, 72 % inside, 18 % toe. After the strike the trunk follows the swing, as in the human passes.</p>
-<video src="pass-4s-no-contact-place-it999.mp4" controls preload="metadata"></video>
-
-<h3>3. As 1, but after 400 iterations instead of 1000</h3>
-<p>Success 0.62, 98 % with the inside of the foot. In the first 0.3 s after the strike the trunk turns 8 - 16 degrees against the swing (median; 0 - 9 in video 1).</p>
-<p>Question: is this turn of the body acceptable? If so, the next training keeps these rewards and works on the ball speed.</p>
+<h2>Inside pass, the settled recipe: a new ball every 4 s, from scratch, 400 iterations (2026-12-17)</h2>
+<p>New base model with the pass motions. Continuous kicks, the next ball 4 s after the release, the body faces the ball for 4 s, rewards for where the foot meets the ball. 8 episodes of 40 s, commanded ball speed 1 - 5 m/s; the green arrow is the commanded direction and speed. Recorded without the ball randomization and tracking noise used in training.</p>
+<p>Success 0.62, 98 % with the inside of the foot. In the first 0.3 s after the strike the trunk turns 8 - 16 degrees against the swing (median).</p>
 <video src="pass-4s-it400.mp4" controls preload="metadata"></video>
-
-<h2>Long shots, a new ball every 4 s, from scratch, 1500 iterations (2026-12-17)</h2>
-<p>Old base model. Resting balls, commanded carry 6 - 10 m, about 320 s each. All three are recorded with the ball randomization and tracking noise that videos 1 and 2 were trained with; run 3 was trained without them. Numbers: medians over 2048 kicks under the same conditions.</p>
-<p>Question: how do the run-up and the swing of 1 and 2 look next to 3? In 1 and 2 the standing foot is about 0.9 m from the ball at the strike, in 3 about 0.4 m.</p>
-<h3>1. Simplified reward, instep preferred</h3>
-<p>Carry 6.8 m, height 0.95 m, launch 25 degrees (32 wanted).</p>
-<video src="long-shot-4s-instep-it1499.mp4" controls preload="metadata"></video>
-<h3>2. Simplified reward, any part of the foot</h3>
-<p>Carry 6.3 m, height 0.85 m, launch 23 degrees.</p>
-<video src="long-shot-4s-any-face-it1499.mp4" controls preload="metadata"></video>
-<h3>3. Earlier reward with the foot choice</h3>
-<p>Carry 4.7 m, height 0.59 m, launch 21 degrees. Without the randomization: 7.2 m, 1.08 m, 27 degrees.</p>
-<video src="long-shot-4s-either-foot-it1499.mp4" controls preload="metadata"></video>
-
-<h3>4. As 2, launch reward split into angle and speed</h3>
-<p>Carry 3.7 m, height 0.50 m, launch 20 degrees, launch speed 8.0 m/s.</p>
-<video src="long-shot-4s-split-it1499.mp4" controls preload="metadata"></video>
-<h3>5. As 4, first touch paid for meeting the ball below its centre</h3>
-<p>Carry 5.0 m, height 0.79 m, launch 26 degrees, launch speed 8.5 m/s. The highest launch of the simplified runs, but softer and shorter than 2.</p>
-<video src="long-shot-4s-split+under-touch-it1499.mp4" controls preload="metadata"></video>
 
 <!--NEW-->
 </body></html>
