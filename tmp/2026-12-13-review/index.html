@@ -58,5 +58,9 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>Old base model. The observation names the foot on the ball's side. The right foot never trapped (0 in training), so the cue never faded and the ball levels stayed at 0. Recording without the cue: everything is trapped with the left foot (right balls: far foot 0.98).</p>
 <video src="receive-foot-cue-it1499.mp4" controls preload="metadata"></video>
 
+<h2>Inside-foot shot, new base model, from scratch (2026-12-18)</h2>
+<p>The 4 s pass recipe (balls all around, resting or rolling to 1.5 m/s, next ball 4 s after the kick, face the ball, contact-place rewards) with the ball speed scored relative to the command, speed levels up to 10 - 14 m/s, direction within 20 degrees. 1500 iterations. The speed curriculum stopped at 6 - 11 m/s (from iteration ~300); success 0.19 - 0.42 depending on the speed asked. Iteration 1499, commands 6 - 14 m/s, with the ball randomization and tracking noise.</p>
+<video src="inside-shot-newbase-it1499.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
