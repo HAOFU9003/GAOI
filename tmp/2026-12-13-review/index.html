@@ -44,5 +44,19 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>The accepted dribble recipe (dribble alone, task dribble_path), trained from scratch on the new base model (with the pass motions). Same eval as the old-base run, 2048 envs x 2 paths of 20 s, speed 1.1 +- 0.35 m/s: ball velocity error 0.60 m/s (old base 0.56, delivered 0.71), path error 0.45 m (0.48 / 0.62), falls 0.63 % of episodes (0.32 %), touches per second left 0.64 / right 0.81.</p>
 <video src="dribble-new-base-it549.mp4" controls preload="metadata"></video>
 
+<h2>Standing K-block, knee cue per side + far-knee save credit, 7.32 m goal, from scratch, 1500 iterations (2026-12-18)</h2>
+<p>Old base model. The command names the knee to drop (away from a wide ball); the cue fades per side as each side saves. Cue gone by iteration 600, shot level 1.0 (the final shots) by 1200. Recording without the cue at the final shots (7 - 13 m/s, 0.3 - 3.4 m off the middle), 8 episodes.</p>
+<p>Reward audit at the final shots, 4096 episodes: ball left saved with the far knee 0.65, stopped standing 0.02, goal 0.33; ball right 0.67 / 0.03 / 0.30.</p>
+<video src="k-block-cue-per-knee-it1499.mp4" controls preload="metadata"></video>
+
+<h2>Shoot, inside foot, speed gate 0.4, NEW base model, from scratch, 1500 iterations (2026-12-18)</h2>
+<p>New base model. Speed gate 0.4 (was 0.5, which stalled at 3 - 7 m/s); speed and direction levels both reached 4. Recording: training randomization, a new ball every 4 s, 6 - 14 m/s asked.</p>
+<p>Eval per asked speed (2048 balls each, success / speed pass / angle pass): 5 m/s 0.19 / 0.23 / 0.73; 8 m/s 0.42 / 0.46 / 0.81; 10 m/s 0.43 / 0.48 / 0.75; 12 m/s 0.22 / 0.25 / 0.69; 14 m/s 0.06 / 0.07 / 0.62. Inside foot 0.86 - 0.94; left foot 0.62 - 0.75 of kicks; the foot the target asks for 0.93.</p>
+<video src="shoot-gate-0.4-new-base-it1499.mp4" controls preload="metadata"></video>
+
+<h2>Receive, two feet with a foot cue, from scratch, 1500 iterations (2026-12-18) - FAILED</h2>
+<p>Old base model. The observation names the foot on the ball's side. The right foot never trapped (0 in training), so the cue never faded and the ball levels stayed at 0. Recording without the cue: everything is trapped with the left foot (right balls: far foot 0.98).</p>
+<video src="receive-foot-cue-it1499.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
