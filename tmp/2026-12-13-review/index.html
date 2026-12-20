@@ -62,5 +62,12 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>The 4 s pass recipe (balls all around, resting or rolling to 1.5 m/s, next ball 4 s after the kick, face the ball, contact-place rewards) with the ball speed scored relative to the command, speed levels up to 10 - 14 m/s, direction within 20 degrees. 1500 iterations. The speed curriculum stopped at 6 - 11 m/s (from iteration ~300); success 0.19 - 0.42 depending on the speed asked. Iteration 1499, commands 6 - 14 m/s, with the ball randomization and tracking noise.</p>
 <video src="inside-shot-newbase-it1499.mp4" controls preload="metadata"></video>
 
+<h2>Obstacle dribble, new base model, same recipe as the old-base run (2026-12-19)</h2>
+<p>Fixed block (1 m radius) plus moving cylinders, promotion at a score rate of 0.75, anchor 1, warm start from the new-base dribble (iteration 549), 1526 iterations. Reached level 5 (the old-base run reached 6). At each level both runs score about 0.67 per promotion window and reach 0.75 only on a lucky window, so the level reached is partly luck. Iteration 1525, scored at level 0 / 3 / 5 / 6 / 7: 0.97 / 0.82 / 0.75 / 0.31 / 0.03 (old base: 0.95 / 0.83 / 0.82 / 0.75 / 0.45; it trained 700 iterations at level 6). The new one dribbles slower (0.93 against 1.16 m/s at level 0) and goes round the block on the left 85 % of the time at level 5 (old base: 89 % on the right). Recording: level 6, two moving cylinders at 1.0 m/s, never trained.</p>
+<video src="obstacle-newbase-level6-it1525.mp4" controls preload="metadata"></video>
+<p>Generalization: the block and both small cylinders stand still in a line 1.5 - 3 m ahead of the ball, closing one half of the field (gaps 0.3 m, too narrow). Level 0, 1024 games each, scored (open / left closed / right closed): new base 0.96 / 0.83 / 0.97, old base 0.95 / 0.97 / 0.81. Each loses 13 - 15 points when its own preferred side is closed (mostly the ball touching a cylinder), but still goes by the other side in most games. Recordings: new base, left half closed, then right half closed.</p>
+<video src="obstacle-newbase-left-closed-it1525.mp4" controls preload="metadata"></video>
+<video src="obstacle-newbase-right-closed-it1525.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
