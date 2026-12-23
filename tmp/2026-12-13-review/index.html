@@ -7,76 +7,40 @@ body{margin:0;padding:16px;font:15px/1.5 system-ui,sans-serif;background:#111;co
 h1{font-size:20px}h2{font-size:18px;margin:32px 0 4px;border-top:1px solid #333;padding-top:16px}h3{font-size:15px;margin:18px 0 4px}
 p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px}
 </style></head><body>
-<h1>T2 skills for review (temporary page)</h1>
-<p>Earlier videos were reviewed and removed on 2026-12-18; new ones are added below as they are rendered.</p>
+<h1>T2 skills for review (temporary page), 2026-12-22</h1>
+<p>All skills on the new base model, trained and recorded with the ball randomization and mocap tracking noise. Earlier videos were removed on 2026-12-22. "Still training" marks a checkpoint from a run that has not ended.</p>
 
-<h2>Inside pass, the settled recipe: a new ball every 4 s, from scratch, 400 iterations (2026-12-17)</h2>
-<p>New base model with the pass motions. Continuous kicks, the next ball 4 s after the release, the body faces the ball for 4 s, rewards for where the foot meets the ball. 8 episodes of 40 s, commanded ball speed 1 - 5 m/s; the green arrow is the commanded direction and speed. Recorded without the ball randomization and tracking noise used in training.</p>
-<p>Success 0.62, 98 % with the inside of the foot. In the first 0.3 s after the strike the trunk turns 8 - 16 degrees against the swing (median).</p>
-<video src="pass-4s-it400.mp4" controls preload="metadata"></video>
+<h2>1. Dribble along a path (iteration 1499, done)</h2>
+<p>Ball velocity error 0.64 m/s, path error 0.52 m (delivered version 0.71 / 0.73). Falls 1.5 % (delivered 0.22 %).</p>
+<video src="dribble-it1499.mp4" controls preload="metadata"></video>
 
-<h2>Obstacle dribble, a large fixed block then moving cylinders, promotion at 0.75 (2026-12-18)</h2>
-<p>From the dribble model, 1525 iterations; each game a 1.0 m cylinder stands at a random spot and two cylinders move across. The run ended at level 6 of 12. Scored over 1024 games: level 0 (block only) 0.95, level 3 (0.7 m/s) 0.83, level 6 (1.0 m/s) 0.75, level 7 (1.2 m/s, not trained) 0.45; the promotion-at-0.65 run 0.97 / 0.75 / 0.63 / 0.15. Lost games at level 7 are mostly the ball taken by a moving cylinder.</p>
-<h3>Level 6: two cylinders at 1.0 m/s (training level)</h3>
-<video src="obstacle-promote0.75-level6-it1525.mp4" controls preload="metadata"></video>
-<h3>Level 7: two cylinders at 1.2 m/s (one level above training)</h3>
-<video src="obstacle-promote0.75-level7-it1525.mp4" controls preload="metadata"></video>
+<h2>2. Pass, inside of the foot (iteration 1499, done)</h2>
+<p>A ball every 4 s, all around the robot, resting or rolling to 3 m/s; commands 1 - 5 m/s. Success 0.58 (resting 0.72, rolling 0.47), left foot 50 % of the kicks. Weak: commands of 4 - 5 m/s (0.41) and balls that roll in fast.</p>
+<video src="pass-it1499.mp4" controls preload="metadata"></video>
 
-<h2>Side dive, the keeper reads the ball itself, from scratch, 3000 iterations (2026-12-18)</h2>
-<p>Old base model. The dive cue was faded out per side during training; this recording has no cue at all. Final shots: 1.0 - 1.8 m to either side, 0.6 - 1.0 s of flight; only saves while lying count. Training at the end: saves 0.82 left / 0.78 right of the final shots. 10 episodes of 4 keepers.</p>
-<video src="side-dive-it2999.mp4" controls preload="metadata"></video>
+<h2>3. Shot, inside of the foot (iteration 1400 of 1500, still training)</h2>
+<p>A ball every 4 s, all around, resting or rolling to 3 m/s; 6 - 14 m/s asked in this recording. In training success is about 0.29 at 6 - 11 m/s; both feet kick, the right one is weaker at high speed.</p>
+<video src="shot-it1400.mp4" controls preload="metadata"></video>
 
-<h2>Long shot, simplified ("lean") reward, instep, from scratch (2026-12-18)</h2>
-<p>Old base model. Reward: one launch score (direction, carry, a 32 degree launch, instep, the foot asked for by the target's side), the first touch, facing the ball 4 s after the kick, smoothness; no motion prior, no AMP, no plant-foot term. Trained with the ball randomization and tracking noise. Resting balls, target 6 - 10 m, a new ball 4 s after each kick; 8 episodes of 40 s.</p>
-<p>Standard eval, left / right foot: iteration 600 (clean) carry pass 0.78 / 0.80, direction pass 0.94 / 0.92, carry 7.3 / 7.4 m; iteration 1200 (with the training noise) carry pass 0.75 / 0.75. Launch 22 - 25 degrees (32 asked); the standing foot stays about 0.9 m from the ball.</p>
-<h3>Iteration 600, without randomization or noise</h3>
-<video src="long-shot-lean-instep-it600-clean.mp4" controls preload="metadata"></video>
+<h2>4. Long shot, instep (iteration 1499, done)</h2>
+<p>A ball every 4 s, all around, resting or rolling to 3 m/s; target carry 6 - 10 m. Carry pass 0.49, direction pass 0.60; both feet, the right one shorter and lower. Two follow-up runs are still training.</p>
+<video src="long-shot-it1499.mp4" controls preload="metadata"></video>
 
-<h3>Iteration 1200, with the training's ball randomization and tracking noise</h3>
-<video src="long-shot-lean-instep-it1200-training-dr.mp4" controls preload="metadata"></video>
+<h2>5. Continuous side dive (iteration 1200 of 1500, still training)</h2>
+<p>A new shot 4 s after each stand-up, no cue about the side: the keeper picks it from the ball. Final shots (5 - 9 m/s, 1.0 - 1.8 m aside, 0.6 - 1.0 s of flight). On these shots: lands on the ball side left 0.89 / right 1.00, saves 0.42 / 0.56 while lying; later shots are saved as often as the first (0.48 / 0.51), and the keeper is back within 0.3 m of the middle of the goal at the next shot (median).</p>
+<video src="side-dive-it1200.mp4" controls preload="metadata"></video>
 
-<h2>Long shot, lean reward, any foot face + a touch under the ball, from scratch, 1500 iterations (2026-12-18)</h2>
-<p>Old base model. The lean reward without a face preference; the first touch is paid by how low on the ball the foot meets it (replaces the plain first touch). Trained with the ball randomization and tracking noise; this recording has them too, a new ball 4 s after each kick, 8 episodes.</p>
-<p>Standard eval, deterministic / stochastic: with the training noise carry 6.5 / 5.2 m (asked 8.0), carry pass 0.71 / 0.48, direction pass 0.80 / 0.73; clean carry 7.8 / 7.0 m, carry pass 0.80 / 0.74. Launch 26 degrees (32 asked; 23 without the under-touch term), apex 0.9 - 1.1 m. Both feet (left 0.53), the asked foot 0.94; the standing foot stays about 0.85 m from the ball.</p>
-<video src="long-shot-lean-any-face+under-touch-it1499-training-dr.mp4" controls preload="metadata"></video>
+<h2>6. K-block, 7.32 m goal (iteration 1499, single shots)</h2>
+<p>One shot per episode, 7 - 13 m/s, 0.3 - 3.4 m off the middle, no cue. Saved with the far knee: left 0.52, right 0.58. The continuous version (a shot every few seconds) started training from scratch on 2026-12-22.</p>
+<video src="k-block-single-it1499.mp4" controls preload="metadata"></video>
 
-<h2>Dribble along a path, NEW base model, from scratch, 550 iterations (2026-12-18)</h2>
-<p>The accepted dribble recipe (dribble alone, task dribble_path), trained from scratch on the new base model (with the pass motions). Same eval as the old-base run, 2048 envs x 2 paths of 20 s, speed 1.1 +- 0.35 m/s: ball velocity error 0.60 m/s (old base 0.56, delivered 0.71), path error 0.45 m (0.48 / 0.62), falls 0.63 % of episodes (0.32 %), touches per second left 0.64 / right 0.81.</p>
-<video src="dribble-new-base-it549.mp4" controls preload="metadata"></video>
+<h2>7. Obstacle dribble, level 5 (iteration 800 of 1525, still training)</h2>
+<p>A fixed cylinder of 1 m radius at a random spot and two cylinders that move across at 0.8 m/s. Scored 0.60 of 4958 games with the tracking noise (promotion needs 0.70): a cylinder gets the ball in 0.25, it leaves the field in 0.14. The route past the block is mostly its left side (0.87).</p>
+<video src="obstacle-level5-it800.mp4" controls preload="metadata"></video>
 
-<h2>Standing K-block, knee cue per side + far-knee save credit, 7.32 m goal, from scratch, 1500 iterations (2026-12-18)</h2>
-<p>Old base model. The command names the knee to drop (away from a wide ball); the cue fades per side as each side saves. Cue gone by iteration 600, shot level 1.0 (the final shots) by 1200. Recording without the cue at the final shots (7 - 13 m/s, 0.3 - 3.4 m off the middle), 8 episodes.</p>
-<p>Reward audit at the final shots, 4096 episodes: ball left saved with the far knee 0.65, stopped standing 0.02, goal 0.33; ball right 0.67 / 0.03 / 0.30.</p>
-<video src="k-block-cue-per-knee-it1499.mp4" controls preload="metadata"></video>
-
-<h2>Shoot, inside foot, speed gate 0.4, NEW base model, from scratch, 1500 iterations (2026-12-18)</h2>
-<p>New base model. Speed gate 0.4 (was 0.5, which stalled at 3 - 7 m/s); speed and direction levels both reached 4. Recording: training randomization, a new ball every 4 s, 6 - 14 m/s asked.</p>
-<p>Eval per asked speed (2048 balls each, success / speed pass / angle pass): 5 m/s 0.19 / 0.23 / 0.73; 8 m/s 0.42 / 0.46 / 0.81; 10 m/s 0.43 / 0.48 / 0.75; 12 m/s 0.22 / 0.25 / 0.69; 14 m/s 0.06 / 0.07 / 0.62. Inside foot 0.86 - 0.94; left foot 0.62 - 0.75 of kicks; the foot the target asks for 0.93.</p>
-<video src="shoot-gate-0.4-new-base-it1499.mp4" controls preload="metadata"></video>
-
-<h2>Receive, two feet with a foot cue, from scratch, 1500 iterations (2026-12-18) - FAILED</h2>
-<p>Old base model. The observation names the foot on the ball's side. The right foot never trapped (0 in training), so the cue never faded and the ball levels stayed at 0. Recording without the cue: everything is trapped with the left foot (right balls: far foot 0.98).</p>
-<video src="receive-foot-cue-it1499.mp4" controls preload="metadata"></video>
-
-<h2>Inside-foot shot, new base model, from scratch (2026-12-18)</h2>
-<p>The 4 s pass recipe (balls all around, resting or rolling to 1.5 m/s, next ball 4 s after the kick, face the ball, contact-place rewards) with the ball speed scored relative to the command, speed levels up to 10 - 14 m/s, direction within 20 degrees. 1500 iterations. The speed curriculum stopped at 6 - 11 m/s (from iteration ~300); success 0.19 - 0.42 depending on the speed asked. Iteration 1499, commands 6 - 14 m/s, with the ball randomization and tracking noise.</p>
-<video src="inside-shot-newbase-it1499.mp4" controls preload="metadata"></video>
-
-<h2>Obstacle dribble, new base model, same recipe as the old-base run (2026-12-19)</h2>
-<p>Fixed block (1 m radius) plus moving cylinders, promotion at a score rate of 0.75, anchor 1, warm start from the new-base dribble (iteration 549), 1526 iterations. Reached level 5 (the old-base run reached 6). At each level both runs score about 0.67 per promotion window and reach 0.75 only on a lucky window, so the level reached is partly luck. Iteration 1525, scored at level 0 / 3 / 5 / 6 / 7: 0.97 / 0.82 / 0.75 / 0.31 / 0.03 (old base: 0.95 / 0.83 / 0.82 / 0.75 / 0.45; it trained 700 iterations at level 6). The new one dribbles slower (0.93 against 1.16 m/s at level 0) and goes round the block on the left 85 % of the time at level 5 (old base: 89 % on the right). Recording: level 6, two moving cylinders at 1.0 m/s, never trained.</p>
-<video src="obstacle-newbase-level6-it1525.mp4" controls preload="metadata"></video>
-<p>Generalization: the block and both small cylinders stand still in a line 1.5 - 3 m ahead of the ball, closing one half of the field (gaps 0.3 m, too narrow). Level 0, 1024 games each, scored (open / left closed / right closed): new base 0.96 / 0.83 / 0.97, old base 0.95 / 0.97 / 0.81. Each loses 13 - 15 points when its own preferred side is closed (mostly the ball touching a cylinder), but still goes by the other side in most games. Recordings: new base, left half closed, then right half closed.</p>
-<video src="obstacle-newbase-left-closed-it1525.mp4" controls preload="metadata"></video>
-<video src="obstacle-newbase-right-closed-it1525.mp4" controls preload="metadata"></video>
-
-<h2>Long shot, NEW base model, lean instep reward, from scratch, 1500 iterations (uploaded 2026-12-21)</h2>
-<p>Both recordings have the training's ball randomization and tracking noise, a new ball 4 s after each kick, target carry 6 - 10 m, 8 episodes of 40 s. The caption shows the target carry and the last launch (carry, angle, foot). Carry pass below: deterministic, 2048 kicks.</p>
-<h3>A. Latest (2026-12-20): balls all around, resting or rolling to 3 m/s</h3>
-<p>Under these conditions: carry pass 0.40, direction pass 0.59, median carry left 5.0 / right 4.7 m for about 8 m asked, 87 % of the balls launched. On resting balls in front, clean: carry pass 0.56. The first episode ends after 4 s.</p>
-<video src="long-shot-newbase-rolling-gate-0.3-it1499-training-dr.mp4" controls preload="metadata"></video>
-<h3>B. For comparison (2026-12-18): trained and recorded on resting balls in front only</h3>
-<p>Under these conditions: carry pass 0.81 (left 0.87, right 0.74), direction pass 0.89, median carry left 7.4 / right 6.7 m, 99.9 % launched.</p>
-<video src="long-shot-newbase-front-resting-it1499-training-dr.mp4" controls preload="metadata"></video>
+<h2>8. Receive (iteration 1499) - NOT SOLVED</h2>
+<p>One ball per episode. Of the balls on the left, 0.16 are trapped with the left foot, 0.54 with the right one, 0.30 missed; right 0.91 and middle balls 0.92 are trapped. The goal is that each side uses its own foot, then continuous balls; the recipe is being changed.</p>
+<video src="receive-it1499.mp4" controls preload="metadata"></video>
 
 <!--NEW-->
 </body></html>
