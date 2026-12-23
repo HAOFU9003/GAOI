@@ -42,5 +42,21 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>One ball per episode. Of the balls on the left, 0.16 are trapped with the left foot, 0.54 with the right one, 0.30 missed; right 0.91 and middle balls 0.92 are trapped. The goal is that each side uses its own foot, then continuous balls; the recipe is being changed.</p>
 <video src="receive-it1499.mp4" controls preload="metadata"></video>
 
+<h2>9. Plain dribble, route from a small learned commander, level 3 (2026-12-23)</h2>
+<p>No obstacle training of the dribble; a small policy picks the ball's velocity. Goals in 0.63 of the games at this level (straight at the goal 0.26, planned route 0.57, dribble trained with obstacles 0.77). From level 4 on one cylinder chases the ball at 0.6 m/s in every game: 0.02 against 0.81. The plain dribble moves the ball at 0.5-0.9 m/s whatever speed is asked. Box foot.</p>
+<video src="learned-route-level3.mp4" controls preload="metadata"></video>
+
+<h2>10. Plain dribble, planned route, level 3</h2>
+<p>The same dribble with a route planned around the predicted cylinders. Goals in 0.57 of the games. Box foot.</p>
+<video src="planned-route-level3.mp4" controls preload="metadata"></video>
+
+<h2>11. Continuous receive (iteration 499)</h2>
+<p>A new ball every 4 s, the policy picks the foot. Trapped 0.83 / 0.86 of the left / right balls at level 2, each side with its own foot. Box foot; the real-foot version is training.</p>
+<video src="receive-continuous-it499.mp4" controls preload="metadata"></video>
+
+<h2>12. Long shot, resting balls in front (iteration 1499)</h2>
+<p>The easy case only. Box foot; does not carry over to the real foot, which is being trained.</p>
+<video src="long-shot-front-resting-it1499.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
