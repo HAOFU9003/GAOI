@@ -7,72 +7,28 @@ body{margin:0;padding:16px;font:15px/1.5 system-ui,sans-serif;background:#111;co
 h1{font-size:20px}h2{font-size:18px;margin:32px 0 4px;border-top:1px solid #333;padding-top:16px}h3{font-size:15px;margin:18px 0 4px}
 p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px}
 </style></head><body>
-<h1>T2 skills for review (temporary page), 2026-12-22</h1>
-<p>All skills on the new base model, trained and recorded with the ball randomization and mocap tracking noise. Earlier videos were removed on 2026-12-22. "Still training" marks a checkpoint from a run that has not ended.</p>
+<h1>T2 skills prepared for delivery (temporary page), 2026-12-24</h1>
+<p>The five versions before any switching fine-tune, all on the new base model; the ball skills use the real foot shape. The long shot is still training. Success rates: single tries with the ball randomization and mocap tracking noise.</p>
 
-<h2>1. Dribble along a path (iteration 1499, done)</h2>
-<p>Ball velocity error 0.64 m/s, path error 0.52 m (delivered version 0.71 / 0.73). Falls 1.5 % (delivered 0.22 %).</p>
-<video src="dribble-it1499.mp4" controls preload="metadata"></video>
+<h2>1. Walk (iteration 2024)</h2>
+<p>Commands change during the run. Stable at every speed and turn, no falls; about 2.9 m/s when 3.0 - 3.5 m/s is asked.</p>
+<video src="walk-delivery.mp4" controls preload="metadata"></video>
 
-<h2>2. Pass, inside of the foot (iteration 1499, done)</h2>
-<p>A ball every 4 s, all around the robot, resting or rolling to 3 m/s; commands 1 - 5 m/s. Success 0.58 (resting 0.72, rolling 0.47), left foot 50 % of the kicks. Weak: commands of 4 - 5 m/s (0.41) and balls that roll in fast.</p>
-<video src="pass-it1499.mp4" controls preload="metadata"></video>
+<h2>2. Pass, both feet (iteration 1499)</h2>
+<p>A new ball every 4 s, all around, resting or rolling. Success at 1 - 4 m/s asked: resting balls 0.77 - 0.96, rolling at 0.5 - 1 m/s 0.52 - 0.69, 1 - 2 m/s 0.44, over 2 m/s 0.15 - 0.20.</p>
+<video src="pass-delivery.mp4" controls preload="metadata"></video>
 
-<h2>3. Shot, inside of the foot (iteration 1400 of 1500, still training)</h2>
-<p>A ball every 4 s, all around, resting or rolling to 3 m/s; 6 - 14 m/s asked in this recording. In training success is about 0.29 at 6 - 11 m/s; both feet kick, the right one is weaker at high speed.</p>
-<video src="shot-it1400.mp4" controls preload="metadata"></video>
+<h2>3. Shot, both feet (iteration 1499)</h2>
+<p>A new ball every 4 s, all around, resting or rolling. Success = right direction and at least the asked speed. Asked 5 / 8 / 10 m/s: resting balls 0.98 / 0.90 / 0.70, rolling at 1 - 2 m/s 0.55 / 0.44 / 0.31, over 2 m/s 0.24 / 0.26 / 0.07.</p>
+<video src="shot-delivery.mp4" controls preload="metadata"></video>
 
-<h2>4. Long shot, instep (iteration 1499, done)</h2>
-<p>A ball every 4 s, all around, resting or rolling to 3 m/s; target carry 6 - 10 m. Carry pass 0.49, direction pass 0.60; both feet, the right one shorter and lower. Two follow-up runs are still training.</p>
-<video src="long-shot-it1499.mp4" controls preload="metadata"></video>
+<h2>4. Receive, both feet (iteration 1499)</h2>
+<p>A new ball every 4 s, the policy picks the foot. Only the stop counts; ignore the red and blue path markers. Balls on the ground: 0.92 under 2 m/s, 0.78 at 3 - 4 m/s. Weak on fast balls that bounce: 0.46 at 3 - 4 m/s and 0.2 - 0.5 m high, about 0.1 over 5 m/s.</p>
+<video src="receive-delivery.mp4" controls preload="metadata"></video>
 
-<h2>5. Continuous side dive (iteration 1200 of 1500, still training)</h2>
-<p>A new shot 4 s after each stand-up, no cue about the side: the keeper picks it from the ball. Final shots (5 - 9 m/s, 1.0 - 1.8 m aside, 0.6 - 1.0 s of flight). On these shots: lands on the ball side left 0.89 / right 1.00, saves 0.42 / 0.56 while lying; later shots are saved as often as the first (0.48 / 0.51), and the keeper is back within 0.3 m of the middle of the goal at the next shot (median).</p>
-<video src="side-dive-it1200.mp4" controls preload="metadata"></video>
-
-<h2>6. K-block, 7.32 m goal (iteration 1499, single shots)</h2>
-<p>One shot per episode, 7 - 13 m/s, 0.3 - 3.4 m off the middle, no cue. Saved with the far knee: left 0.52, right 0.58. The continuous version (a shot every few seconds) started training from scratch on 2026-12-22.</p>
-<video src="k-block-single-it1499.mp4" controls preload="metadata"></video>
-
-<h2>7. Obstacle dribble, level 5 (iteration 800 of 1525, still training)</h2>
-<p>A fixed cylinder of 1 m radius at a random spot and two cylinders that move across at 0.8 m/s. Scored 0.60 of 4958 games with the tracking noise (promotion needs 0.70): a cylinder gets the ball in 0.25, it leaves the field in 0.14. The route past the block is mostly its left side (0.87).</p>
-<video src="obstacle-level5-it800.mp4" controls preload="metadata"></video>
-
-<h2>8. Receive (iteration 1499) - NOT SOLVED</h2>
-<p>One ball per episode. Of the balls on the left, 0.16 are trapped with the left foot, 0.54 with the right one, 0.30 missed; right 0.91 and middle balls 0.92 are trapped. The goal is that each side uses its own foot, then continuous balls; the recipe is being changed.</p>
-<video src="receive-it1499.mp4" controls preload="metadata"></video>
-
-<h2>9. Plain dribble, route from a small learned commander, level 3 (2026-12-23)</h2>
-<p>No obstacle training of the dribble; a small policy picks the ball's velocity. Goals in 0.63 of the games at this level (straight at the goal 0.26, planned route 0.57, dribble trained with obstacles 0.77). From level 4 on one cylinder chases the ball at 0.6 m/s in every game: 0.02 against 0.81. The plain dribble moves the ball at 0.5-0.9 m/s whatever speed is asked. Box foot.</p>
-<video src="learned-route-level3.mp4" controls preload="metadata"></video>
-
-<h2>10. Plain dribble, planned route, level 3</h2>
-<p>The same dribble with a route planned around the predicted cylinders. Goals in 0.57 of the games. Box foot.</p>
-<video src="planned-route-level3.mp4" controls preload="metadata"></video>
-
-<h2>11. Continuous receive (iteration 499)</h2>
-<p>A new ball every 4 s, the policy picks the foot. Trapped 0.83 / 0.86 of the left / right balls at level 2, each side with its own foot. Box foot; the real-foot version is training.</p>
-<video src="receive-continuous-it499.mp4" controls preload="metadata"></video>
-
-<h2>12. Long shot, resting balls in front (iteration 1499)</h2>
-<p>The easy case only. Box foot; does not carry over to the real foot, which is being trained.</p>
-<video src="long-shot-front-resting-it1499.mp4" controls preload="metadata"></video>
-
-<h2>13. Shot, both feet, real foot (iteration 1499)</h2>
-<p>Resting and rolling balls all around, a new ball every 4 s. The shot must go the right way at least at the asked speed. Resting balls, asked 5 / 8 / 10 m/s: success 0.95 / 0.86 / 0.67; balls over 1 m/s: 0.73 / 0.58 / 0.35.</p>
-<video src="shot-real-foot-it1499.mp4" controls preload="metadata"></video>
-
-<h2>14. Continuous receive, both feet, real foot (iteration 1499)</h2>
-<p>A new ball every 4 s, the policy picks the foot. Trapped 0.86-0.92 at 1.5 m/s, 0.72-0.79 at 3.5 m/s. Only the stop counts; ignore the red and blue path markers.</p>
-<video src="receive-real-foot-it1499.mp4" controls preload="metadata"></video>
-
-<h2>15. Faster dribble, real foot (iteration 1499)</h2>
-<p>Asked for 2.5 m/s the ball goes 1.8 m/s on straight and 1.6 m/s on winding paths.</p>
-<video src="dribble-faster-it1499.mp4" controls preload="metadata"></video>
-
-<h2>16. Continuous K-block, real foot (iteration 1499)</h2>
-<p>Final shots without the cue, a shot every 4 s. Saved 0.33 to the left, 0.58 to the right: the left side is weak, a new recipe is training.</p>
-<video src="k-block-continuous-it1499.mp4" controls preload="metadata"></video>
+<h2>5. Dribble along a path (iteration 1499)</h2>
+<p>The speed follows the command up to about 1.9 m/s on straight and 1.2 m/s on winding paths.</p>
+<video src="dribble-delivery.mp4" controls preload="metadata"></video>
 
 <!--NEW-->
 </body></html>
