@@ -45,5 +45,20 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>Success 12%. 35% never touched within the 4 s, 13% touched but not kicked away. It was never trained on rolling balls: the training did not reach that level. Balls faster than 1 m/s: 0%.</p>
 <video src="long-shot-instep-all-around-rolling.mp4" controls preload="metadata"></video>
 
+<h2>7. Goalkeeper: the best two so far, not part of the delivery (iteration 1499)</h2>
+<p>Real foot, ball randomization and mocap tracking noise, no cue: the policy picks the side and the moment. A new shot every 4 s or so. Rates below come from about 1000 test shots a side for the dive and 500 a side for the K-block, not from the videos.</p>
+
+<h3>K-block, shots 0.3 - 2 m to the side</h3>
+<p>Shots at 7 - 13 m/s. Saved left / right: 0.3 - 0.6 m 89% / 84%, 0.6 - 1 m 88% / 77%, 1 - 1.5 m 64% / 69%, 1.5 - 2 m 42% / 44%; about 67% together. This recording is better than average: 10 of 11 saved.</p>
+<video src="k-block-within-2m.mp4" controls preload="metadata"></video>
+
+<h3>K-block, shots 2 - 3.4 m to the side</h3>
+<p>Too far for it: 14 - 15% at 2 - 2.7 m, 2 - 3% beyond. In most of these shots it kneels close to where it stands and takes the posture reward. This recording: 0 of 11 saved.</p>
+<video src="k-block-beyond-2m.mp4" controls preload="metadata"></video>
+
+<h3>Side dive, shots 1 - 1.8 m to the side</h3>
+<p>Shots at 5 - 9 m/s, the only distances it was trained on. Saved 39% on each side. It lands on the correct side first in 78% of the left and 100% of the right shots, and gets up again every time. This recording: 4 of 8 saved.</p>
+<video src="side-dive-best.mp4" controls preload="metadata"></video>
+
 <!--NEW-->
 </body></html>
