@@ -8,7 +8,7 @@ h1{font-size:20px}h2{font-size:18px;margin:32px 0 4px;border-top:1px solid #333;
 p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px}
 </style></head><body>
 <h1>T2 skills prepared for delivery (temporary page), 2026-12-24</h1>
-<p>The five versions before any switching fine-tune, all on the new base model; the ball skills use the real foot shape. The long shot is still training. Success rates: single tries with the ball randomization and mocap tracking noise.</p>
+<p>The five versions before any switching fine-tune, all on the new base model; the ball skills use the real foot shape. The long shot (6) is not ready. Success rates: single tries with the ball randomization and mocap tracking noise.</p>
 
 <h2>1. Walk (iteration 2024)</h2>
 <p>Commands change during the run. Stable at every speed and turn, no falls; about 2.9 m/s when 3.0 - 3.5 m/s is asked.</p>
@@ -29,6 +29,21 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <h2>5. Dribble along a path (iteration 1499)</h2>
 <p>The speed follows the command up to about 1.9 m/s on straight and 1.2 m/s on winding paths.</p>
 <video src="dribble-delivery.mp4" controls preload="metadata"></video>
+
+<h2>6. Long shot: not good enough yet (iteration 1499)</h2>
+<p>All with the ball randomization and mocap tracking noise, asked 6 - 10 m. Success = within 15 degrees and at least 75% of the asked distance. The caption gives the asked distance and the last kick's carry; it does not show the direction error.</p>
+
+<h3>New instep version, real foot, resting ball in front</h3>
+<p>1024 first kicks: success 27%. Only too short 37%, only wrong direction 7%, both 25%, not kicked away 3%. Half of the kicks carry less than 65% of the asked distance.</p>
+<video src="long-shot-instep-front-resting.mp4" controls preload="metadata"></video>
+
+<h3>Old delivered version for comparison, box foot, the same balls</h3>
+<p>Success 77%. Only too short 15%, only wrong direction 2%, both 3%, not kicked away 2%. It kicks almost only with the left foot, and it does not work on the real foot.</p>
+<video src="long-shot-old-delivery-box-foot.mp4" controls preload="metadata"></video>
+
+<h3>New instep version, balls all around, resting or rolling</h3>
+<p>Success 12%. 35% never touched within the 4 s, 13% touched but not kicked away. It was never trained on rolling balls: the training did not reach that level. Balls faster than 1 m/s: 0%.</p>
+<video src="long-shot-instep-all-around-rolling.mp4" controls preload="metadata"></video>
 
 <!--NEW-->
 </body></html>
