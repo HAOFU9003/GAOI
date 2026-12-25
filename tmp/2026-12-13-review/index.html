@@ -22,9 +22,16 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>A new ball every 4 s, all around, resting or rolling. Success = right direction and at least the asked speed. Asked 5 / 8 / 10 m/s: resting balls 0.98 / 0.90 / 0.70, rolling at 1 - 2 m/s 0.55 / 0.44 / 0.31, over 2 m/s 0.24 / 0.26 / 0.07.</p>
 <video src="shot-delivery.mp4" controls preload="metadata"></video>
 
-<h2>4. Receive, both feet (iteration 1499)</h2>
-<p>A new ball every 4 s, the policy picks the foot. Only the stop counts; ignore the red and blue path markers. Balls on the ground: 0.92 under 2 m/s, 0.78 at 3 - 4 m/s. Weak on fast balls that bounce: 0.46 at 3 - 4 m/s and 0.2 - 0.5 m high, about 0.1 over 5 m/s.</p>
-<video src="receive-delivery.mp4" controls preload="metadata"></video>
+<h2>4. Receive, both feet (iteration 1499), every difficulty</h2>
+<p>Six difficulties, the first five balls of each, not selected. A new ball every 4 s, from within 60 degrees of the front, passing up to 1.2 m to either side. The caption gives each ball's speed, height, direction and side offset, and the result. Same policy as before.</p>
+<p>Stopped, about 3000 balls each (all / passing within 0.6 m / 0.9 - 1.2 m aside), by the speed on arrival:<br>
+1. slow, 1 - 1.5 m/s: 0.87 / 0.88 / 0.84<br>
+2. medium, 2.5 - 3.5 m/s: 0.74 / 0.82 / 0.57<br>
+3. fast, 4 - 5 m/s: 0.51 / 0.65 / 0.23<br>
+4. very fast, 5.5 - 6.5 m/s, beyond its training: 0.23 / 0.34 / 0.05<br>
+5. medium, bouncing up to 0.5 m: 0.54 / 0.65 / 0.31<br>
+6. fast, bouncing up to 0.5 m: 0.27 / 0.36 / 0.09</p>
+<video src="receive-all-difficulties.mp4" controls preload="metadata"></video>
 
 <h2>5. Dribble along a path (iteration 1499)</h2>
 <p>The speed follows the command up to about 1.9 m/s on straight and 1.2 m/s on winding paths.</p>
