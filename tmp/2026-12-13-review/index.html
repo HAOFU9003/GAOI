@@ -7,8 +7,8 @@ body{margin:0;padding:16px;font:15px/1.5 system-ui,sans-serif;background:#111;co
 h1{font-size:20px}h2{font-size:18px;margin:32px 0 4px;border-top:1px solid #333;padding-top:16px}h3{font-size:15px;margin:18px 0 4px}
 p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px}
 </style></head><body>
-<h1>T2 skills prepared for delivery (temporary page), 2026-12-24</h1>
-<p>The five versions before any switching fine-tune, all on the new base model; the ball skills use the real foot shape. The long shot (6) is not ready. Success rates: single tries with the ball randomization and mocap tracking noise.</p>
+<h1>T2 skills, current delivery set (temporary page), 2026-12-25</h1>
+<p>Seven skills, all on the new base model, none fine-tuned for switching; the ball skills use the real foot shape. Success rates: single tries with the ball randomization and mocap tracking noise unless stated. The weakest are the long shot (6) and shots far to the side for the K-block (7).</p>
 
 <h2>1. Walk (iteration 2024)</h2>
 <p>Commands change during the run. Stable at every speed and turn, no falls; about 2.9 m/s when 3.0 - 3.5 m/s is asked.</p>
@@ -37,35 +37,20 @@ p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px
 <p>The speed follows the command up to about 1.9 m/s on straight and 1.2 m/s on winding paths.</p>
 <video src="dribble-delivery.mp4" controls preload="metadata"></video>
 
-<h2>6. Long shot: not good enough yet (iteration 1499)</h2>
-<p>All with the ball randomization and mocap tracking noise, asked 6 - 10 m. Success = within 15 degrees and at least 75% of the asked distance. The caption gives the asked distance and the last kick's carry; it does not show the direction error.</p>
+<h2>6. Long shot, both feet, any part of the foot (iteration 1499)</h2>
+<p>Asked 6 - 10 m. Success = within 15 degrees and at least 75% of the asked distance; too far costs nothing. Best version so far, below the target of 0.33 on the mix of resting and rolling balls: 0.22. It strikes mostly with the toe.</p>
+<p>By asked distance, 6 - 7 / 7 - 8 / 8 - 9 / 9 - 10 m:<br>
+resting balls all around: 0.48 / 0.39 / 0.31 / 0.18<br>
+mix of resting and rolling: 0.32 / 0.31 / 0.25 / 0.10<br>
+Balls rolling faster than 1 m/s: about 0.06. Resting ball in front without randomization: 0.48 over all distances.</p>
+<p>The recording is the mix, a new ball every 4 s, the first two runs, not selected. The caption gives the asked distance and the last kick's carry; it does not show the direction error.</p>
+<video src="long-shot-delivery.mp4" controls preload="metadata"></video>
 
-<h3>New instep version, real foot, resting ball in front</h3>
-<p>1024 first kicks: success 27%. Only too short 37%, only wrong direction 7%, both 25%, not kicked away 3%. Half of the kicks carry less than 65% of the asked distance.</p>
-<video src="long-shot-instep-front-resting.mp4" controls preload="metadata"></video>
-
-<h3>Old delivered version for comparison, box foot, the same balls</h3>
-<p>Success 77%. Only too short 15%, only wrong direction 2%, both 3%, not kicked away 2%. It kicks almost only with the left foot, and it does not work on the real foot.</p>
-<video src="long-shot-old-delivery-box-foot.mp4" controls preload="metadata"></video>
-
-<h3>New instep version, balls all around, resting or rolling</h3>
-<p>Success 12%. 35% never touched within the 4 s, 13% touched but not kicked away. It was never trained on rolling balls: the training did not reach that level. Balls faster than 1 m/s: 0%.</p>
-<video src="long-shot-instep-all-around-rolling.mp4" controls preload="metadata"></video>
-
-<h2>7. Goalkeeper: the best two so far, not part of the delivery (iteration 1499)</h2>
-<p>Real foot, ball randomization and mocap tracking noise, no cue: the policy picks the side and the moment. A new shot every 4 s or so. Rates below come from about 1000 test shots a side for the dive and 500 a side for the K-block, not from the videos.</p>
-
-<h3>K-block, shots 0.3 - 2 m to the side</h3>
-<p>Shots at 7 - 13 m/s. Saved left / right: 0.3 - 0.6 m 89% / 84%, 0.6 - 1 m 88% / 77%, 1 - 1.5 m 64% / 69%, 1.5 - 2 m 42% / 44%; about 67% together. This recording is better than average: 10 of 11 saved.</p>
+<h2>7. Goalkeeper: K-block (iteration 1499)</h2>
+<p>A new shot every 4 s or so at 7 - 13 m/s; the policy picks the side and the moment itself. Saved left / right, about 500 test shots a side: 0.3 - 0.6 m to the side 0.89 / 0.84, 0.6 - 1 m 0.88 / 0.77, 1 - 1.5 m 0.64 / 0.69, 1.5 - 2 m 0.42 / 0.44; about 0.67 together within 2 m.</p>
+<p>Beyond 2 m it does not cover the shot: 0.14 - 0.15 at 2 - 2.7 m, 0.02 - 0.03 further out. There it mostly kneels close to where it stands.</p>
+<p>The recording shows shots 0.3 - 2 m to the side and is better than average: 10 of 11 saved.</p>
 <video src="k-block-within-2m.mp4" controls preload="metadata"></video>
-
-<h3>K-block, shots 2 - 3.4 m to the side</h3>
-<p>Too far for it: 14 - 15% at 2 - 2.7 m, 2 - 3% beyond. In most of these shots it kneels close to where it stands and takes the posture reward. This recording: 0 of 11 saved.</p>
-<video src="k-block-beyond-2m.mp4" controls preload="metadata"></video>
-
-<h3>Side dive, shots 1 - 1.8 m to the side</h3>
-<p>Shots at 5 - 9 m/s, the only distances it was trained on. Saved 39% on each side. It lands on the correct side first in 78% of the left and 100% of the right shots, and gets up again every time. This recording: 4 of 8 saved.</p>
-<video src="side-dive-best.mp4" controls preload="metadata"></video>
 
 <!--NEW-->
 </body></html>
