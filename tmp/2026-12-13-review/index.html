@@ -7,50 +7,32 @@ body{margin:0;padding:16px;font:15px/1.5 system-ui,sans-serif;background:#111;co
 h1{font-size:20px}h2{font-size:18px;margin:32px 0 4px;border-top:1px solid #333;padding-top:16px}h3{font-size:15px;margin:18px 0 4px}
 p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px}
 </style></head><body>
-<h1>T2 skills, current delivery set (temporary page), 2026-12-25</h1>
-<p>Seven skills, all on the new base model, none fine-tuned for switching; the ball skills use the real foot shape. Success rates: single tries with the ball randomization and mocap tracking noise unless stated. The weakest are the long shot (6) and shots far to the side for the K-block (7).</p>
+<h1>T2 skills on the head camera (temporary page), 2026-12-30</h1>
+<p>Simulation. The policy gets the ball only from simulated head-camera readings (view 105 x 94 degrees, 10 - 30 Hz, 1 - 4 degrees of error, up to 0.1 s late; these errors are assumed, not measured on the robot). No motion capture, no odometry. "Mocap" is the same skill told the ball by motion capture. One training run each. The recordings start at the first episode and are not selected.</p>
 
-<h2>1. Walk (iteration 2024)</h2>
-<p>Commands change during the run. Stable at every speed and turn, no falls; about 2.9 m/s when 3.0 - 3.5 m/s is asked.</p>
-<video src="walk-delivery.mp4" controls preload="metadata"></video>
+<h2>1. Pass (camera, iteration 625)</h2>
+<p>A new ball every 4 s, all around, resting or rolling.</p>
+<p>Success within 30 / 15 degrees: 0.85 / 0.63, mocap 0.84 / 0.59.</p>
+<video src="pass-camera.mp4" controls preload="metadata"></video>
 
-<h2>2. Pass, both feet (iteration 1499)</h2>
-<p>A new ball every 4 s, all around, resting or rolling. Success at 1 - 4 m/s asked: resting balls 0.77 - 0.96, rolling at 0.5 - 1 m/s 0.52 - 0.69, 1 - 2 m/s 0.44, over 2 m/s 0.15 - 0.20.</p>
-<video src="pass-delivery.mp4" controls preload="metadata"></video>
+<h2>2. Shot (camera, iteration 625)</h2>
+<p>A new ball every 4 s, all around, resting or rolling; 5 - 10 m/s asked.</p>
+<p>Success, resting / rolling balls: 5 m/s 0.91 / 0.69 (mocap 0.94 / 0.73), 8 m/s 0.83 / 0.57 (0.86 / 0.60), 10 m/s 0.66 / 0.35 (0.61 / 0.39).</p>
+<video src="shot-camera.mp4" controls preload="metadata"></video>
 
-<h2>3. Shot, both feet (iteration 1499)</h2>
-<p>A new ball every 4 s, all around, resting or rolling. Success = right direction and at least the asked speed. Asked 5 / 8 / 10 m/s: resting balls 0.98 / 0.90 / 0.70, rolling at 1 - 2 m/s 0.55 / 0.44 / 0.31, over 2 m/s 0.24 / 0.26 / 0.07.</p>
-<video src="shot-delivery.mp4" controls preload="metadata"></video>
+<h2>3. Dribble along a path (camera, iteration 625)</h2>
+<p>Ball speed at 2.5 m/s asked, straight / winding: 1.84 / 1.63 m/s, mocap 1.82 / 1.67. The path in this recording is a slow one, about 0.6 - 0.9 m/s asked.</p>
+<video src="dribble-camera.mp4" controls preload="metadata"></video>
 
-<h2>4. Receive, both feet (iteration 1499), every difficulty</h2>
-<p>Six difficulties, the first five balls of each, not selected. A new ball every 4 s, from within 60 degrees of the front, passing up to 1.2 m to either side. The caption gives each ball's speed, height, direction and side offset, and the result. Same policy as before.</p>
-<p>Stopped, about 3000 balls each (all / passing within 0.6 m / 0.9 - 1.2 m aside), by the speed on arrival:<br>
-1. slow, 1 - 1.5 m/s: 0.87 / 0.88 / 0.84<br>
-2. medium, 2.5 - 3.5 m/s: 0.74 / 0.82 / 0.57<br>
-3. fast, 4 - 5 m/s: 0.51 / 0.65 / 0.23<br>
-4. very fast, 5.5 - 6.5 m/s, beyond its training: 0.23 / 0.34 / 0.05<br>
-5. medium, bouncing up to 0.5 m: 0.54 / 0.65 / 0.31<br>
-6. fast, bouncing up to 0.5 m: 0.27 / 0.36 / 0.09</p>
-<video src="receive-all-difficulties.mp4" controls preload="metadata"></video>
+<h2>4. Long shot (camera, iteration 625)</h2>
+<p>6 - 10 m asked. Success, resting / rolling balls: 0.29 / 0.11, mocap 0.27 / 0.11. The skill itself is still weak, with or without the camera. The caption gives the asked distance and the last carry, not the direction error.</p>
+<video src="long-shot-camera.mp4" controls preload="metadata"></video>
 
-<h2>5. Dribble along a path (iteration 1499)</h2>
-<p>The speed follows the command up to about 1.9 m/s on straight and 1.2 m/s on winding paths.</p>
-<video src="dribble-delivery.mp4" controls preload="metadata"></video>
-
-<h2>6. Long shot, both feet, any part of the foot (iteration 1499)</h2>
-<p>Asked 6 - 10 m. Success = within 15 degrees and at least 75% of the asked distance; too far costs nothing. Best version so far, below the target of 0.33 on the mix of resting and rolling balls: 0.22. It strikes mostly with the toe.</p>
-<p>By asked distance, 6 - 7 / 7 - 8 / 8 - 9 / 9 - 10 m:<br>
-resting balls all around: 0.48 / 0.39 / 0.31 / 0.18<br>
-mix of resting and rolling: 0.32 / 0.31 / 0.25 / 0.10<br>
-Balls rolling faster than 1 m/s: about 0.06. Resting ball in front without randomization: 0.48 over all distances.</p>
-<p>The recording is the mix, a new ball every 4 s, the first two runs, not selected. The caption gives the asked distance and the last kick's carry; it does not show the direction error.</p>
-<video src="long-shot-delivery.mp4" controls preload="metadata"></video>
-
-<h2>7. Goalkeeper: K-block (iteration 1499)</h2>
-<p>A new shot every 4 s or so at 7 - 13 m/s; the policy picks the side and the moment itself. Saved left / right, about 500 test shots a side: 0.3 - 0.6 m to the side 0.89 / 0.84, 0.6 - 1 m 0.88 / 0.77, 1 - 1.5 m 0.64 / 0.69, 1.5 - 2 m 0.42 / 0.44; about 0.67 together within 2 m.</p>
-<p>Beyond 2 m it does not cover the shot: 0.14 - 0.15 at 2 - 2.7 m, 0.02 - 0.03 further out. There it mostly kneels close to where it stands.</p>
-<p>The recording shows shots 0.3 - 2 m to the side and is better than average: 10 of 11 saved.</p>
-<video src="k-block-within-2m.mp4" controls preload="metadata"></video>
+<h2>5. Receive, inside of the foot (camera, iteration 1499)</h2>
+<p>The best camera version so far. A new ball every 4 s. Received at three difficulties (up to 1.5 / 2.5 / 3.5 m/s, passing up to 0.4 / 0.8 / 1.2 m aside): 0.87 / 0.89 / 0.83, mocap 0.92 / 0.94 / 0.91.</p>
+<p>Fast and far balls together (up to 6.5 m/s, 2 m aside): 0.51, mocap 0.73. Balls of 4 m/s and more passing over 1.2 m aside are mostly missed (under 0.1).</p>
+<p>The blue dots, the red marker and the green arrow belong to another skill; ignore them here.</p>
+<video src="receive-camera.mp4" controls preload="metadata"></video>
 
 <!--NEW-->
 </body></html>
