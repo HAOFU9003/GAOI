@@ -7,6 +7,18 @@ body{margin:0;padding:16px;font:15px/1.5 system-ui,sans-serif;background:#111;co
 h1{font-size:20px}h2{font-size:18px;margin:32px 0 4px;border-top:1px solid #333;padding-top:16px}h3{font-size:15px;margin:18px 0 4px}
 p{margin:4px 0 8px;color:#aaa}video{width:100%;background:#000;border-radius:6px}
 </style></head><body>
+<h1>Self-play dribbling, one against one (temporary page), 2027-01-01</h1>
+<p>Simulation, training still running (iteration 200 of 626), one training run. Two robots, no goals: each takes the ball to its own target, the two targets mirror each other; a robot that sends the ball more than 1.5 m away itself loses and a new game starts. Both are told the ball by simulated motion capture with its errors.</p>
+<p>Bright blue ring with a red centre: the grey robot's target. Faint ring: the red robot's. Green arrow: the way to grey's target. The recordings are the first 48 s of one game field, not selected.</p>
+
+<h2>After 200 iterations (grey) against the dribble it started from (red)</h2>
+<p>Over 1024 fields of 48 s: targets reached per minute 2.96 against 0.28; has the ball 57 % of the time against 34 %.</p>
+<video src="selfplay-200.mp4" controls preload="metadata"></video>
+
+<h2>Before: the dribble (grey) against itself (red)</h2>
+<p>Targets reached per minute 0.87 against 1.00; has the ball 46 % of the time against 47 %.</p>
+<video src="selfplay-before.mp4" controls preload="metadata"></video>
+
 <h1>T2 skills on the head camera (temporary page), 2026-12-30</h1>
 <p>Simulation. The policy gets the ball only from simulated head-camera readings (view 105 x 94 degrees, 10 - 30 Hz, 1 - 4 degrees of error, up to 0.1 s late; these errors are assumed, not measured on the robot). No motion capture, no odometry. "Mocap" is the same skill told the ball by motion capture. One training run each. The recordings start at the first episode and are not selected.</p>
 
